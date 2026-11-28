@@ -44,6 +44,7 @@
 - **Verificación de mods (2026-11-28)**: `verificar-mods.sh` sobre `ui/v40-f0-f1` → 66 comprobaciones OK, 0 fallos; 149 ficheros del baseline + 12 nuevos del rediseño (PhaseTrackBar, ThemePalette, DialogKit, HotkeysOverlay, etc.). Ningún mod de v28–v39 perdido.
 - **F3 (undécimo corte)**: colección con etiquetas/opciones en español y colores del tema (fuera blanco fijo), aviso del libro con token de peligro; diálogo de descargas de imágenes en español y con botones primario/secundario/peligro. Jar SHA256 `36ED9E38…42D08CE`. Capturas de colección/descargas pendientes (requieren abrir esas ventanas).
 - **F2/F4 (duodécimo corte)**: Preferencias con **buscador Ctrl+F** (salta a la pestaña y enfoca el control que coincide) y bordes de prioridad de los paneles de jugador con tokens del tema (verde/rojo/ámbar). Jar SHA256 `31AE022B…198703`; Preferencias abre correctamente en el laboratorio (la captura del diálogo separado queda pendiente).
+- **Pulido final (decimotercer corte)**: foco de teclado visible en los botones de `DialogKit`, acentos correctos en fases/atajos y Game End; documento de continuidad `HANDOFF-2026-11-28-ui-v40-pendientes.md` con cómo retomar, backlog priorizado y riesgos conocidos. Jar SHA256 `FC8A6F0E…8520AB`.
 
 ## Backlog restante (no bloqueante, para próximas iteraciones)
 

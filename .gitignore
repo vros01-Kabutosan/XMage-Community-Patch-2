@@ -52,3 +52,7 @@ Laboratorio/_archivo/
 # --- Herramientas y recuperaciones internas (no se versionan) ---
 .kilo/
 Laboratorio/acl-recovery-*/
+
+# --- Herramienta de preview del dialogo de mazos (artefactos generados) ---
+Laboratorio/tools/deckchooser-preview/classes/
+Laboratorio/tools/deckchooser-preview/*.png

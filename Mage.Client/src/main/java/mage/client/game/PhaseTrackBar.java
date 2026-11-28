@@ -28,9 +28,9 @@ import java.util.function.Supplier;
  *
  * <p>Sustituye las 12 etiquetas planas por una linea de tiempo de 7 hitos reales:
  * Enderezar, Mantener, Robar, Principal 1, Combate (con sus 5 sub-pasos plegados),
- * Principal 2 y Final. Conserva intacta la semantica de la barra clasica: cada hito
+ * Principal 2 y Final. Conserva intacta la semantica de la barra clásica: cada hito
  * ejecuta la misma macro de salto que antes, los atajos F no cambian y el clic
- * derecho permite volver a la barra clasica.</p>
+ * derecho permite volver a la barra clásica.</p>
  *
  * <p>No tiene dependencias nuevas: pinta con Graphics2D y toma los colores de
  * {@link ThemePalette} y las medidas de {@link GUISizeHelper}.</p>
@@ -38,10 +38,10 @@ import java.util.function.Supplier;
 public class PhaseTrackBar extends JComponent {
 
     public interface Listener {
-        /** Misma accion que la barra clasica: {@code phaseId} es la fase legacy y {@code skipKey} la macro. */
+        /** Misma accion que la barra clásica: {@code phaseId} es la fase legacy y {@code skipKey} la macro. */
         void onPhaseClick(String phaseId, String skipKey);
 
-        /** Clic derecho: cambiar entre barra clasica y moderna (persistido en preferencias). */
+        /** Clic derecho: cambiar entre barra clásica y moderna (persistido en preferencias). */
         void onToggleBarStyle();
     }
 
@@ -59,7 +59,7 @@ public class PhaseTrackBar extends JComponent {
     };
     private static final String[] COMBAT_STEPS_ES = {
             "Inicio del combate", "Declarar atacantes", "Declarar bloqueadores",
-            "Dano de combate", "Fin del combate"
+            "Daño de combate", "Fin del combate"
     };
     private static final int COMBAT_INDEX = 4;
 
@@ -258,7 +258,7 @@ public class PhaseTrackBar extends JComponent {
             tip.append(" · ").append(COMBAT_STEPS_ES[combatStep]);
         }
         tip.append("<br>").append(actionText(index));
-        tip.append("<br><span style='color:#9AA3B8'>Clic derecho: barra clasica</span></html>");
+        tip.append("<br><span style='color:#9AA3B8'>Clic derecho: barra clásica</span></html>");
         return tip.toString();
     }
 
@@ -266,11 +266,11 @@ public class PhaseTrackBar extends JComponent {
         String keyText = keyText(SKIP_KEYS[index]);
         String action;
         if ("controlMainStep".equals(SKIP_KEYS[index])) {
-            action = "Pasar hasta la proxima fase principal";
+            action = "Pasar hasta la próxima fase principal";
         } else if ("controlEndStep".equals(SKIP_KEYS[index])) {
             action = "Pasar hasta el final del turno";
         } else {
-            action = "Pasar hasta tu proximo turno";
+            action = "Pasar hasta tu próximo turno";
         }
         return keyText.isEmpty() ? action : action + " (" + keyText + ")";
     }

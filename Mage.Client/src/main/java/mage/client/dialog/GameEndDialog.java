@@ -214,7 +214,7 @@ import mage.client.util.GUISizeHelper;
 
          tabPane.addTab("Resultado", tabResult);
 
-         lblDurationGame.setText("Duracion partida:");
+         lblDurationGame.setText("Duración partida:");
 
          txtDurationGame.setText("Duration Game");
          txtDurationGame.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -223,7 +223,7 @@ import mage.client.util.GUISizeHelper;
 
          txtLife.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-         lblDurationMatch.setText("Duracion del match:");
+         lblDurationMatch.setText("Duración del match:");
 
          txtDurationMatch.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
@@ -281,7 +281,7 @@ import mage.client.util.GUISizeHelper;
                                  .addContainerGap(105, Short.MAX_VALUE))
          );
 
-         tabPane.addTab("Estadisticas", tabStatistics);
+         tabPane.addTab("Estadísticas", tabStatistics);
 
          btnOk.setText("OK");
          btnOk.addActionListener(new java.awt.event.ActionListener() {

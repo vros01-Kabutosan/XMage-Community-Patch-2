@@ -52,8 +52,8 @@ public class HotkeysOverlay extends MageDialog {
         addRow(content, "F3", "Cancelar todos los saltos");
         addRow(content, key("controlNextTurn"), "Terminar el turno (pasar al siguiente)");
         addRow(content, key("controlEndStep"), "Pasar hasta el final del turno");
-        addRow(content, key("controlMainStep"), "Pasar hasta la proxima fase principal");
-        addRow(content, key("controlYourTurn"), "Pasar hasta tu proximo turno");
+        addRow(content, key("controlMainStep"), "Pasar hasta la próxima fase principal");
+        addRow(content, key("controlYourTurn"), "Pasar hasta tu próximo turno");
         addRow(content, key("controlSkipStack"), "Resolver la pila");
         addRow(content, key("controlPriorEnd"), "Saltar hasta el paso previo a tu turno");
         addRow(content, "F8", "Grabar macro");
@@ -61,7 +61,7 @@ public class HotkeysOverlay extends MageDialog {
         addRow(content, "Alt+E", "Agrandar carta");
         addRow(content, "Alt+1", "Usar la primera habilidad de mana");
         addRow(content, "Shift+clic", "Mantener prioridad");
-        addRow(content, "Clic derecho", "Barra de fases clasica / moderna");
+        addRow(content, "Clic derecho", "Barra de fases clásica / moderna");
 
         JButton close = new JButton("Cerrar");
         DialogKit.styleButton(close, DialogKit.Role.PRIMARY);

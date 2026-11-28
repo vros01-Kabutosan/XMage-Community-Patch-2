@@ -76,7 +76,8 @@ public final class DialogKit {
     public static void styleButton(JButton button, Role role) {
         ThemePalette palette = palette();
         button.setFont(font(13f, role == Role.PRIMARY ? Font.BOLD : Font.PLAIN));
-        button.setFocusPainted(false);
+        // v40: foco de teclado visible (accesibilidad) sin romper el estilo plano
+        button.setFocusPainted(true);
         button.setOpaque(true);
         button.setContentAreaFilled(true);
         switch (role) {

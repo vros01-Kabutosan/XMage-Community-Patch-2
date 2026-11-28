@@ -563,6 +563,21 @@ Estimaciones orientativas de trabajo enfocado; cada fase termina con build limpi
 4. Prueba Nimbus + FlatLaf dark + 4K.
 5. Solo entonces: backup de jars, despliegue oficial, SHA256 y `CHECKPOINT`/`HANDOFF` como manda `AGENTS.md`.
 
+## 13. Entrega final del rediseño (2026-11-28)
+
+**Estado:** F0–F4 implementados y verificados en el laboratorio; la instalación oficial no se ha tocado. Rama `ui/v40-f0-f1`, jar cliente `FC8A6F0E…8520AB` (última build), capturas en `LAB-UI-1.4.62-V2\capturas\20261128-ui-v40\`, `verificar-mods.sh` = 66 OK / 0 fallos.
+
+| Área | Entregado |
+|---|---|
+| Fundación | `ThemePalette` (15 tokens), `DialogKit` (escala, tipografía, roles, Enter/Esc, foco), tema oscuro **Slate arcano** con arte de mesa histórico y retroceso por tema |
+| Barra de fases | `PhaseTrackBar`: 7 hitos, combate con 5 sub-pasos, español, tokens, escala real, rail, skip, hover, F4–F11 intactas y barra clásica por clic derecho |
+| Chrome de partida | Barra superior compacta y en español, título corto, memoria discreta, log con superficie/tokens, mano auto-ajustada, carta grande neutra, divisores transparentes, paneles de jugador sin ruido y bordes de prioridad con tokens |
+| Ventanas | Lobby (columnas/anchos/acciones con color), Connect, editor y selector, torneo, draft, Game End, Pick Pile, About, peticiones, colección, descargas, Preferencias redimensionable con buscador Ctrl+F |
+| Agilidad | Overlay de atajos F1 en partida |
+| Verificación | Build limpio del cliente, smoke de lobby/partida/Game End/Preferencias con agente de laboratorio, capturas y documentación |
+
+**Backlog opcional documentado** (no bloqueante): rediseño profundo de vida/chips en paneles de jugador, migración de iconos PNG a SVG, motion, accesibilidad completa e i18n de los últimos textos; y el despliegue oficial (requiere aprobación expresa y smoke final en la instalación). Detalle y cómo retomar en `HANDOFF-2026-11-28-ui-v40-pendientes.md`.
+
 ---
 
 ## Anexo A — Evidencia visual
@@ -590,4 +605,4 @@ Estimaciones orientativas de trabajo enfocado; cada fase termina con build limpi
 
 ---
 
-*Documento de investigación. No se ha modificado ningún fichero del cliente, ni jars, ni preferencias. Cualquier implementación posterior seguirá el protocolo laboratorio → smoke → despliegue de `AGENTS.md` y la regla «solo sumar, nunca restar».*
+*Documento vivo: la parte de investigación (secciones 1–12) no modificó nada; la implementación v40 (sección 13) se hizo en la rama `ui/v40-f0-f1`, con build/smoke en laboratorio y sin tocar la instalación oficial. Despliegue pendiente de aprobación, siguiendo el protocolo laboratorio → smoke → despliegue de `AGENTS.md` y la regla «solo sumar, nunca restar».*

@@ -1777,7 +1777,8 @@ public class TablesPanel extends javax.swing.JPanel {
         }
         table.setShowVerticalLines(false);
         table.setIntercellSpacing(new java.awt.Dimension(0, Math.max(1, Math.round(1 * scale))));
-        table.setFillsViewportHeight(true);
+        // no forzar el relleno del viewport: en el tema claro pintaba un bloque blanco
+        table.setFillsViewportHeight(false);
     }
 
     private void buttonNextMessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonNextMessageActionPerformed

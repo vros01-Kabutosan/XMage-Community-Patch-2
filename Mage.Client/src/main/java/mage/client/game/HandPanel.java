@@ -30,7 +30,6 @@ extends JPanel {
     private static final Border EMPTY_BORDER = new EmptyBorder(0, 0, 0, 0);
     private Cards hand;
     private final AtomicLong loadSequence = new AtomicLong();
-    private Dimension fittedDimension;
 
 
 
@@ -78,45 +77,7 @@ extends JPanel {
         this.jScrollPane1.getVerticalScrollBar().setPreferredSize(new Dimension(GUISizeHelper.scrollBarSize, 0));
         this.jScrollPane1.getHorizontalScrollBar().setPreferredSize(new Dimension(0, GUISizeHelper.scrollBarSize));
         this.jScrollPane1.getHorizontalScrollBar().setUnitIncrement(GUISizeHelper.getCardsScrollbarUnitInc(GUISizeHelper.handCardDimension.width));
-        this.fittedDimension = null;
         this.hand.setCardDimension(GUISizeHelper.handCardDimension);
-        this.hand.changeGUISize();
-    }
-
-    /**
-     * v40: ajusta el tamano de las cartas al espacio real de la mano (ancho y alto).
-     * El tamano configurado en Preferencias sigue siendo el maximo: si la mano no
-     * cabe, se reduce en proporcion y desaparecen las barras de scroll.
-     */
-    public void fitToArea(int width, int height) {
-        if (width < 200 || height < 110) {
-            return;
-        }
-        Dimension base = GUISizeHelper.handCardDimension;
-        if (base == null || base.width <= 0 || base.height <= 0) {
-            return;
-        }
-        float scale = GUISizeHelper.dialogGuiScale > 0.1f ? GUISizeHelper.dialogGuiScale : 1f;
-        int count = Math.max(1, this.hand.getNumberOfCards());
-        int margins = Math.max(10, Math.round(20f * scale));
-        int gap = Math.max(4, Math.round(6f * scale));
-        int maxWidth = Math.max(40, (width - margins) / count - gap);
-        int maxHeight = Math.max(56, height - Math.max(8, Math.round(12f * scale)));
-        float fit = 1f;
-        if (base.width > maxWidth) {
-            fit = Math.min(fit, maxWidth / (float) base.width);
-        }
-        if (base.height > maxHeight) {
-            fit = Math.min(fit, maxHeight / (float) base.height);
-        }
-        int cardWidth = Math.max(40, Math.round(base.width * fit));
-        int cardHeight = Math.max(56, Math.round(base.height * fit));
-        Dimension target = new Dimension(cardWidth, cardHeight);
-        if (target.equals(this.fittedDimension)) {
-            return;
-        }
-        this.fittedDimension = target;
-        this.hand.setCardDimension(target);
         this.hand.changeGUISize();
     }
 
@@ -132,7 +93,6 @@ extends JPanel {
                 return;
             }
             this.hand.loadCards(snapshot, bigCard, gameId, false);
-            this.fitToArea(this.getWidth(), this.getHeight());
         };
         if (SwingUtilities.isEventDispatchThread()) {
             update.run();

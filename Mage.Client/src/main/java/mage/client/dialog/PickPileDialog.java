@@ -4,6 +4,8 @@ import mage.cards.MageCard;
 import mage.client.MageFrame;
 import mage.client.cards.BigCard;
 import mage.client.cards.CardArea;
+import mage.client.themes.ThemePalette;
+import mage.client.util.GUISizeHelper;
 import mage.view.CardsView;
 
 import javax.swing.*;
@@ -25,27 +27,39 @@ public class PickPileDialog extends MageDialog {
     private PickPileCallback callback = null;
 
     public PickPileDialog() {
+        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        getContentPane().setBackground(palette.surface);
         getContentPane().setLayout(new BorderLayout(0, 0));
 
         JPanel panel = new JPanel();
+        panel.setOpaque(false);
         getContentPane().add(panel, BorderLayout.WEST);
         panel.setLayout(new BorderLayout(0, 0));
 
         pile1 = new CardArea();
         panel.add(pile1, BorderLayout.CENTER);
 
-        JButton btnChoosePile1 = new JButton("Pile 1");
+        JButton btnChoosePile1 = new JButton("Elegir pila 1");
+        btnChoosePile1.setFont(GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD));
+        btnChoosePile1.setOpaque(true);
+        btnChoosePile1.setBackground(palette.accent);
+        btnChoosePile1.setForeground(Color.WHITE);
         btnChoosePile1.addActionListener(e -> btnPile1ActionPerformed(e));
         panel.add(btnChoosePile1, BorderLayout.NORTH);
 
         JPanel panel_1 = new JPanel();
+        panel_1.setOpaque(false);
         getContentPane().add(panel_1, BorderLayout.EAST);
         panel_1.setLayout(new BorderLayout(0, 0));
 
         pile2 = new CardArea();
         panel_1.add(pile2, BorderLayout.CENTER);
 
-        JButton btnChoosePile2 = new JButton("Pile 2");
+        JButton btnChoosePile2 = new JButton("Elegir pila 2");
+        btnChoosePile2.setFont(GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD));
+        btnChoosePile2.setOpaque(true);
+        btnChoosePile2.setBackground(palette.accent);
+        btnChoosePile2.setForeground(Color.WHITE);
         btnChoosePile2.addActionListener(e -> btnPile2ActionPerformed(e));
         panel_1.add(btnChoosePile2, BorderLayout.NORTH);
     }

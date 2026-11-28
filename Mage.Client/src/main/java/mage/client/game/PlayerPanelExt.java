@@ -717,26 +717,33 @@ public class PlayerPanelExt extends javax.swing.JPanel {
     protected void update(ManaPoolView pool) {
         for (Map.Entry<JLabel, ManaType> mana : manaLabels.entrySet()) {
             String category = mana.getValue().toString() + " mana";
+            int amount;
             switch (mana.getValue()) {
                 case BLACK:
-                    setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), pool.getBlack(), false, activeValueColor);
+                    amount = pool.getBlack();
                     break;
                 case RED:
-                    setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), pool.getRed(), false, activeValueColor);
+                    amount = pool.getRed();
                     break;
                 case WHITE:
-                    setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), pool.getWhite(), false, activeValueColor);
+                    amount = pool.getWhite();
                     break;
                 case GREEN:
-                    setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), pool.getGreen(), false, activeValueColor);
+                    amount = pool.getGreen();
                     break;
                 case BLUE:
-                    setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), pool.getBlue(), false, activeValueColor);
+                    amount = pool.getBlue();
                     break;
                 case COLORLESS:
-                    setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), pool.getColorless(), false, activeValueColor);
+                    amount = pool.getColorless();
+                    break;
+                default:
+                    amount = 0;
                     break;
             }
+            setTextForLabel(category, mana.getKey(), manaButtons.get(mana.getKey()), amount, false, activeValueColor);
+            // v40: el mana solo se muestra cuando hay mana en el pool (declutter).
+            setCounterRowVisible(manaButtons.get(mana.getKey()), mana.getKey(), amount);
         }
     }
 
@@ -1055,6 +1062,10 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         btnColorlessMana.setObserver(() -> btnManaActionPerformed(ManaType.COLORLESS));
         manaButtons.put(manaCountLabelX, btnColorlessMana);
         setTextForLabel(ManaType.COLORLESS + " mana", manaCountLabelX, btnColorlessMana, 0, false);
+        // v40: mana oculto hasta que haya mana en el pool
+        for (Map.Entry<JLabel, HoverButton> mana : manaButtons.entrySet()) {
+            setCounterRowVisible(mana.getValue(), mana.getKey(), 0);
+        }
 
         // STRUCTURE
         // TODO: rework to readable/editable layout logic

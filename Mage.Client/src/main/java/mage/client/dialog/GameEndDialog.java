@@ -3,8 +3,10 @@
  import mage.client.MageFrame;
 import mage.client.chat.ChatPanelBasic;
 import mage.client.game.GamePanel;
+import mage.client.themes.ThemePalette;
  import mage.client.util.Format;
  import mage.client.util.ImageHelper;
+import mage.client.util.GUISizeHelper;
  import mage.client.util.audio.AudioManager;
  import mage.client.util.gui.BufferedImageBuilder;
  import mage.view.GameEndView;
@@ -36,8 +38,20 @@ import mage.client.game.GamePanel;
          initComponents();
          setModal(true);
 
+         // v40: superficie y tipografia del tema, sin grises fijos.
+         ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
          pnlText.setOpaque(true);
-         pnlText.setBackground(new Color(240, 240, 240, 140));
+         pnlText.setBackground(palette.surfaceElevated);
+         pnlText.setBorder(javax.swing.BorderFactory.createLineBorder(palette.borderSubtle));
+         float scale = Math.max(0.8f, GUISizeHelper.dialogGuiScale);
+         java.awt.Font infoFont = GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD, Math.max(13f, 16f * scale));
+         for (javax.swing.JLabel label : new javax.swing.JLabel[]{lblGameInfo, lblMatchInfo, lblAdditionalInfo}) {
+             label.setFont(infoFont);
+             label.setForeground(palette.text);
+         }
+         this.btnOk.setText("Cerrar");
+         this.btnOk.setBackground(palette.accent);
+         this.btnOk.setForeground(java.awt.Color.WHITE);
 
          Rectangle r = new Rectangle(610, 250);
 
@@ -121,7 +135,7 @@ import mage.client.game.GamePanel;
      }
 
      public void showDialog() {
-         this.setLocation(100, 100);
+         this.makeWindowCentered();
          this.setVisible(true);
      }
 
@@ -166,7 +180,7 @@ import mage.client.game.GamePanel;
                          .addGap(0, 100, Short.MAX_VALUE)
          );
 
-         setTitle("Game end information");
+         setTitle("Fin de la partida");
 
          pnlText.setBackground(new java.awt.Color(200, 100, 100));
          pnlText.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -198,26 +212,26 @@ import mage.client.game.GamePanel;
          tabResult.add(lblResultImage);
          lblResultImage.setBounds(0, 0, 610, 250);
 
-         tabPane.addTab("Result", tabResult);
+         tabPane.addTab("Resultado", tabResult);
 
-         lblDurationGame.setText("Duration game:");
+         lblDurationGame.setText("Duracion partida:");
 
          txtDurationGame.setText("Duration Game");
          txtDurationGame.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-         lblLife.setText("Life at end:");
+         lblLife.setText("Vida final:");
 
          txtLife.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-         lblDurationMatch.setText("Duration match:");
+         lblDurationMatch.setText("Duracion del match:");
 
          txtDurationMatch.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-         lblMatchScore.setText("Match score:");
+         lblMatchScore.setText("Marcador:");
 
          txtMatchScore.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-         lblPlayerInfo.setText("Player info:");
+         lblPlayerInfo.setText("Jugadores:");
 
          txtPlayerInfo.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
@@ -267,7 +281,7 @@ import mage.client.game.GamePanel;
                                  .addContainerGap(105, Short.MAX_VALUE))
          );
 
-         tabPane.addTab("Statistics", tabStatistics);
+         tabPane.addTab("Estadisticas", tabStatistics);
 
          btnOk.setText("OK");
          btnOk.addActionListener(new java.awt.event.ActionListener() {

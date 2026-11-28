@@ -339,6 +339,7 @@ extends JPanel {
     private PhaseTrackBar phaseTrackBar;
     private JPanel phaseBarHost;
     private boolean phaseBarClassic;
+    private HotkeysOverlay hotkeysOverlay;
     private static final String PREF_PHASE_BAR_CLASSIC = "gamePhaseBarClassic";
     private JLabel txtHoldPriority;
     private boolean imagePanelState;
@@ -2314,6 +2315,20 @@ extends JPanel {
         this.phaseBarHost.repaint();
     }
 
+    /** v40: overlay de atajos (F1), reutilizado durante la partida. */
+    private void showHotkeysOverlay() {
+        if (this.hotkeysOverlay == null) {
+            this.hotkeysOverlay = new HotkeysOverlay();
+            MageFrame.getDesktop().add(this.hotkeysOverlay, JLayeredPane.PALETTE_LAYER);
+            this.hotkeysOverlay.pack();
+            Dimension size = this.hotkeysOverlay.getSize();
+            int x = Math.max(0, (MageFrame.getDesktop().getWidth() - size.width) / 2);
+            int y = Math.max(0, (MageFrame.getDesktop().getHeight() - size.height) / 2);
+            this.hotkeysOverlay.setLocation(x, y);
+        }
+        this.hotkeysOverlay.showOverlay();
+    }
+
     public void onDeactivated() {
         this.saveSplitters();
         for (CardInfoWindowDialog cardInfoWindowDialog : this.exiles.values()) {
@@ -3264,6 +3279,14 @@ extends JPanel {
         this.lblPriority.setText("Priority Player:");
         int c = 2;
         this.abilityPicker.injectHotkeys(this, "ABILITY_PICKER");
+        // v40: F1 = chuleta de atajos
+        this.getInputMap(c).put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F1, 0), "HOTKEYS_HELP");
+        this.getActionMap().put("HOTKEYS_HELP", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent actionEvent) {
+                GamePanel.this.showHotkeysOverlay();
+            }
+        });
         this.btnToggleMacro.setContentAreaFilled(false);
         this.btnToggleMacro.setBorder(new EmptyBorder(2, 2, 2, 2));
         this.btnToggleMacro.setToolTipText("Toggle Record Macro (" + PreferencesDialog.getCachedKeyText("controlToggleMacro") + ").");

@@ -90,16 +90,7 @@ final class DeckChooserDialog {
     private final JDialog dialog;
     private final Deque<File> history = new ArrayDeque<>();
     private final DefaultListModel<File> listModel = new DefaultListModel<>();
-    private final JList<File> fileList = new JList<File>(listModel) {
-        @Override
-        public String getToolTipText(MouseEvent event) {
-            int index = locationToIndex(event.getPoint());
-            if (index < 0 || index >= getModel().getSize()) {
-                return null;
-            }
-            return getModel().getElementAt(index).getAbsolutePath();
-        }
-    };
+    private final JList<File> fileList = new JList<>(listModel);
     private final JPanel breadcrumbs = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 0));
     private final JPanel contentCards = new JPanel(new CardLayout());
     private final JLabel statusLabel = new JLabel();
@@ -241,28 +232,32 @@ final class DeckChooserDialog {
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(panelBg);
-        header.setBorder(BorderFactory.createEmptyBorder(px(20), px(26), px(12), px(26)));
+        header.setBorder(BorderFactory.createEmptyBorder(px(18), px(26), px(10), px(26)));
 
         JPanel titles = new JPanel();
         titles.setOpaque(false);
         titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
 
         JLabel kicker = label("BIBLIOTECA DE MAZOS", Font.BOLD, 10.5f, muted);
+        kicker.setAlignmentX(Component.CENTER_ALIGNMENT);
         JLabel heading = label(saveMode ? "Guardar un mazo" : "Abrir un mazo", Font.BOLD, 22f, text);
-        JLabel subtitle = new JLabel("<html><div style='width:640px'>"
-                + (saveMode
+        heading.setAlignmentX(Component.CENTER_ALIGNMENT);
+        String subtitleText = saveMode
                 ? "Ponle nombre, elige la carpeta y se guardará como archivo .dck."
-                : "Elige un mazo .dck de tu biblioteca. Siempre empieza en Mazos descargados.")
-                + "</div></html>");
+                : "Elige un mazo .dck de tu biblioteca. Siempre empieza en Mazos descargados.";
+        JLabel subtitle = new JLabel(String.format(java.util.Locale.ROOT,
+                "<html><div style='width:%dpx;text-align:center'>%s</div></html>",
+                px(760), subtitleText));
         subtitle.setFont(font(Font.PLAIN, 12f));
         subtitle.setForeground(muted);
+        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         titles.add(kicker);
         titles.add(Box.createVerticalStrut(px(7)));
         titles.add(heading);
         titles.add(Box.createVerticalStrut(px(6)));
         titles.add(subtitle);
-        header.add(titles, BorderLayout.WEST);
+        header.add(titles, BorderLayout.CENTER);
         return header;
     }
 
@@ -354,15 +349,6 @@ final class DeckChooserDialog {
         breadcrumbs.setOpaque(false);
         toolbar.add(breadcrumbs, BorderLayout.CENTER);
 
-        searchField.setPreferredSize(new Dimension(px(220), px(30)));
-        searchField.setFont(font(Font.PLAIN, 12f));
-        searchField.setForeground(text);
-        searchField.setBackground(surface);
-        searchField.setCaretColor(accent);
-        searchField.setToolTipText("Filtrar los mazos por nombre");
-        searchField.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(separator, 1),
-                BorderFactory.createEmptyBorder(px(4), px(30), px(4), px(12))));
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -379,9 +365,55 @@ final class DeckChooserDialog {
                 refreshFiles();
             }
         });
-        toolbar.add(searchField, BorderLayout.EAST);
-        searchField.setVisible(!saveMode);
+        JPanel searchShell = buildSearchShell();
+        searchShell.setVisible(!saveMode);
+        toolbar.add(searchShell, BorderLayout.EAST);
         return toolbar;
+    }
+
+    /** Rounded search box: the text field is transparent and the shell paints the pill. */
+    private JPanel buildSearchShell() {
+        final JPanel shell = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(surface);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), px(9), px(9));
+                g2.setColor(searchField.isFocusOwner() ? accent : separator);
+                g2.drawRoundRect(0, 0, getWidth() - px(1), getHeight() - px(1), px(9), px(9));
+                g2.dispose();
+            }
+        };
+        shell.setOpaque(false);
+        shell.setPreferredSize(new Dimension(px(240), px(32)));
+        shell.setMaximumSize(new Dimension(px(240), px(32)));
+        shell.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                searchField.requestFocusInWindow();
+            }
+        });
+
+        searchField.setOpaque(false);
+        searchField.setFont(font(Font.PLAIN, 12f));
+        searchField.setForeground(text);
+        searchField.setCaretColor(accent);
+        searchField.setToolTipText("Filtrar los mazos por nombre");
+        searchField.setBorder(BorderFactory.createEmptyBorder(px(4), px(30), px(4), px(10)));
+        searchField.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                shell.repaint();
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                shell.repaint();
+            }
+        });
+        shell.add(searchField, BorderLayout.CENTER);
+        return shell;
     }
 
     private JPanel buildListCard() {
@@ -490,7 +522,7 @@ final class DeckChooserDialog {
     }
 
     private JPanel buildFooter() {
-        JPanel footer = new JPanel(new BorderLayout(18, 0));
+        JPanel footer = new JPanel(new BorderLayout(px(18), 0));
         footer.setBackground(panelBg);
         footer.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, separator),
@@ -531,14 +563,16 @@ final class DeckChooserDialog {
         }
         statusLabel.setFont(font(Font.PLAIN, 11f));
         statusLabel.setForeground(muted);
-        footer.add(left, BorderLayout.CENTER);
+        footer.add(left, BorderLayout.WEST);
+
+        JLabel hint = label(saveMode ? "Enter para guardar  ·  Esc para cancelar"
+                : "doble clic o Enter para abrir  ·  Esc para cerrar", Font.PLAIN, 11f, faint);
+        hint.setHorizontalAlignment(SwingConstants.CENTER);
+        footer.add(hint, BorderLayout.CENTER);
 
         JPanel actions = new JPanel();
         actions.setOpaque(false);
         actions.setLayout(new BoxLayout(actions, BoxLayout.X_AXIS));
-        actions.add(label(saveMode ? "Enter para guardar  ·  Esc para cancelar"
-                : "doble clic o Enter para abrir  ·  Esc para cerrar", Font.PLAIN, 11f, faint));
-        actions.add(Box.createHorizontalStrut(px(18)));
         cancelButton = ghostButton("Cancelar", "Cerrar sin abrir nada");
         cancelButton.addActionListener(e -> cancel());
         approveButton = new PrimaryButton(saveMode ? "Guardar mazo" : "Abrir mazo", accent, onAccent);
@@ -1575,7 +1609,7 @@ final class DeckChooserDialog {
             }
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(mix(text, surface, 0.72f));
+            g2.setColor(mix(text, surface, 0.55f));
             g2.fillRoundRect(thumbBounds.x + px(2), thumbBounds.y + px(2),
                     thumbBounds.width - px(4), thumbBounds.height - px(4), px(6), px(6));
             g2.dispose();

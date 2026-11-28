@@ -1,0 +1,52 @@
+# CHECKPOINT 2026-11-28 — UI v40 F0/F1 (tokens + tema oscuro + barra de fases v2)
+
+**Estado:** implementado en laboratorio, build OK, smoke de lobby OK. **No desplegado** en la instalación oficial.
+**Rama de código:** `ui/v40-f0-f1` (creada desde `upgrade/official-1.4.63V2`).
+**Regla:** solo sumar; la UI anterior queda como fallback (tema clásico + barra clásica con clic derecho).
+
+## Qué se ha hecho
+
+1. **Fundación de tokens** — `Mage.Client/src/main/java/mage/client/themes/ThemePalette.java` (nuevo).
+   - 15 tokens semánticos (bg, surface, surfaceElevated, border, borderSubtle, text, textMuted, accent, accentSoft, success, warning, danger, info, overlay, focus).
+   - `ThemePalette.of(theme)` deriva del tema activo y conserva los valores históricos en temas claros; `dark()`/`light()` para previews y UI v2.
+2. **Tema oscuro «Slate arcano»** — `themes/ThemeType.java`.
+   - Nueva constante `SLATE_ARCANO`: paleta oscura (fondo #12161F, superficie #1B2130, acento #5B8DEF), botones/iconos de fase del tema Carbon Fiber (ya oscuros) y **fondo de mesa histórico (dragón)** conservado mediante `battleBackgroundPathOverride`.
+   - Constructor ampliado de forma aditiva: cualquier tema existente mantiene su comportamiento (22/23 args delegan en el constructor de 24 con overrides `null`).
+   - Retroceso: elegir otro tema en Preferencias → GUI Theme (Default, Carbon Fiber…). Con Slate se recomienda L&F **FlatLaf dark** (el tema de color y el L&F son independientes en XMage).
+3. **Barra de fases v2** — `game/PhaseTrackBar.java` (nuevo) + integración en `game/GamePanel.java`.
+   - 7 hitos reales: Enderezar · Mantener · Robar · Principal 1 · Combate (5 sub-pasos plegados) · Principal 2 · Final.
+   - Nombres y tooltips en español; tooltip con la acción real de la macro y su tecla (`getCachedKeyText`).
+   - Tokens de tema, escala real (`GUISizeHelper.dialogGuiScale`, alto 40 × escala), rail de progreso del turno, sub-paso de combate, anillo de skip, hover, cursor.
+   - **Se conserva la semántica**: cada hito ejecuta la misma macro que `PHASE_FUSION_SKIP_KEYS`; teclas F4–F11 intactas; `isUserImputActive()` respetado.
+   - **Retroceso**: clic derecho sobre la barra (moderna o clásica) alterna el estilo y persiste `gamePhaseBarClassic` en preferencias. La barra clásica sigue existiendo y actualizándose.
+   - Modo compacto disponible en código (`setCompact`) para una fase posterior (ajuste de usuario).
+4. **Español del chrome** — `MageFrame.java` y `util/stats/UpdateMemUsageTask.java`.
+   - Toolbar: Paneles, Preferencias, Editor de mazos, Colección, Comentarios, Descargar, Acerca de, SALIR, Memoria usada, CONECTAR AL SERVIDOR / AUTO-CONEXIÓN, menús de descarga.
+   - Arreglo del recorte de textos dinámicos del toolbar (Paneles (n), usuario@servidor, memoria): el ancho máximo se recalcula al cambiar el texto.
+5. **Herramientas de verificación** (en `LAB-UI-1.4.62-V2/tools/`):
+   - `PrefsSet.java` — escribe preferencias con la API de Java (necesario: `reg add` no llega al nodo real que lee el cliente).
+   - `phasebar-preview/PhaseBarPreview.java` — render offscreen de la barra en varios estados (oscuro/claro, combate, compacto) a escala real.
+   - `ui-real.ps1` — acepta `XCP_HWND` para dirigir clics/capturas solo al cliente de laboratorio.
+
+## Build y evidencia
+
+- Build: `mvn -B -q -DskipTests -pl Mage.Client package` → **BUILD SUCCESS** (log `LAB-UI-1.4.62-V2/build-ui-v40-package4.log`).
+- Jar cliente: `Mage.Client/target/mage-client-1.4.63.jar` → SHA256 `3B5C8830F21CE40BD5A0A60CCF68676CEC1852ACA75E813425F91424C3985151`.
+- Cliente de laboratorio actualizado (backup del jar anterior en `cliente/lib/mage-client-1.4.63.jar.pre-v40`).
+- Preferencias de laboratorio: `themeSelection=Slate arcano`, `lafSelection=FlatLaf dark` (nodo `XMageLabUIv2/mage/client`).
+- Smoke lobby: arranca, conecta a 17191 como KabutosanLab, sin excepciones en `cliente-lab.log`; capturas en `capturas/20261128-ui-v40/` (`05` toolbar completo, `11` lobby oscuro final).
+- Preview de la barra: `C:\Users\vros0\AppData\Local\Temp\ui-v40-preview\fase2.png` (regenerable con `PhaseBarPreview`).
+
+## Pendiente / límites verificados
+
+- **Falta smoke dentro de partida**: no se pudo automatizar el clic (SendInput/SendMessage no abren el diálogo New Table en esta sesión). La barra se ha validado por preview offscreen (render real del componente) y el jar compila; falta capturarla en una partida real antes de desplegar.
+- Ajustes de chrome restantes (F1/F2 del informe): paneles de jugador, log, carta grande, barra superior de un renglón, lobby/ventanas.
+- La preferencia `gamePhaseBarClassic` no tiene aún casilla en Preferencias (se cambia con clic derecho); añadirla es trivial en F1.
+- i18n completa: solo chrome superior y barra de fases; el resto del cliente sigue en inglés.
+
+## Rollback
+
+- UI clásica: Preferencias → GUI Theme = `Default` (o el tema anterior) y clic derecho en la barra de fases → barra clásica.
+- Jar anterior del lab: copiar `cliente/lib/mage-client-1.4.63.jar.pre-v40` sobre `mage-client-1.4.63.jar`.
+- Instalación oficial **intacta** (servidor 17171 y cliente oficial sin tocar).
+- Permisos Windows: la reparación de ACL dejó backups y scripts en `Laboratorio/_acl-repair-20261128/` (comandos `ROLLBACK` impresos en el informe).

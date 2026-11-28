@@ -3213,16 +3213,24 @@ extends JPanel {
         this.splitGameAndBigCard = new JSplitPane();
         this.splitGameAndBigCard.setBorder(null);
         this.splitGameAndBigCard.setResizeWeight(1.0);
+        // v40: paneles transparentes para que el arte de la mesa siga viendose
+        // en las zonas vacias (sin cajas oscuras del L&F).
+        this.splitGameAndBigCard.setOpaque(false);
+        this.splitGameAndBigCard.setBackground(new Color(0, 0, 0, 0));
         this.splitGameAndBigCard.setOneTouchExpandable(true);
         this.splitChatAndLogs = new JSplitPane();
         this.splitChatAndLogs.setMinimumSize(new Dimension(Math.max(160, GUISizeHelper.dialogGuiScaleSize(110)), 0));
         this.splitChatAndLogs.setOrientation(0);
         this.splitChatAndLogs.setResizeWeight(0.0);
+        this.splitChatAndLogs.setOpaque(false);
+        this.splitChatAndLogs.setBackground(new Color(0, 0, 0, 0));
         this.splitChatAndLogs.setTopComponent(this.userChatPanel);
         this.splitChatAndLogs.setBottomComponent(this.gameChatPanel);
         this.splitBattlefieldAndChats = new JSplitPane();
         this.splitBattlefieldAndChats.setBorder(null);
         this.splitBattlefieldAndChats.setResizeWeight(0.8);
+        this.splitBattlefieldAndChats.setOpaque(false);
+        this.splitBattlefieldAndChats.setBackground(new Color(0, 0, 0, 0));
         this.splitBattlefieldAndChats.setOneTouchExpandable(true);
         this.splitBattlefieldAndChats.setLeftComponent(this.pnlHelperHandButtonsStackArea);
         this.splitBattlefieldAndChats.setRightComponent(this.splitChatAndLogs);

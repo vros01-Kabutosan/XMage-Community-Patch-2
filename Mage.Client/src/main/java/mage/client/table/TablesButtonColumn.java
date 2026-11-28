@@ -1,5 +1,7 @@
 package mage.client.table;
 
+import mage.client.dialog.PreferencesDialog;
+import mage.client.themes.ThemePalette;
 import mage.client.util.GUISizeHelper;
 
 import javax.swing.*;
@@ -69,6 +71,19 @@ public class TablesButtonColumn extends AbstractCellEditor implements TableCellR
         }
 
         renderButton.setText((value == null) ? "" : value.toString());
+        // v40: accion reconocible de un vistazo (verde unirse, azul observar, gris repetir)
+        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        String label = (value == null) ? "" : value.toString().toLowerCase(java.util.Locale.ENGLISH);
+        if (label.contains("join")) {
+            renderButton.setForeground(palette.success);
+        } else if (label.contains("watch")) {
+            renderButton.setForeground(palette.accent);
+        } else if (label.contains("replay")) {
+            renderButton.setForeground(palette.textMuted);
+        }
+        renderButton.setContentAreaFilled(false);
+        renderButton.setBorderPainted(false);
+        renderButton.setOpaque(false);
         return renderButton;
     }
 

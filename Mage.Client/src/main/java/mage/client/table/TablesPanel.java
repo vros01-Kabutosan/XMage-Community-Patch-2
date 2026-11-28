@@ -534,6 +534,8 @@ public class TablesPanel extends javax.swing.JPanel {
         // double click
         addTableDoubleClickListener(tableTables, openTableAction);
         addTableDoubleClickListener(tableCompleted, closedTableAction);
+        // v40: anchos y columnas visibles al final (los renderers usan indices de modelo)
+        this.applyModernTableLayout(tableTables);
     }
 
     private void addTableSelectListener(JTable table) {
@@ -1749,6 +1751,34 @@ public class TablesPanel extends javax.swing.JPanel {
     private void btnNewTableActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNewTableActionPerformed
         newTableDialog.showDialog(roomId);
     }//GEN-LAST:event_btnNewTableActionPerformed
+
+    /**
+     * v40: anchos de columna legibles y estilo de tabla plano para el lobby.
+     */
+    private void applyModernTableLayout(JTable table) {
+        if (table == null || table.getColumnModel() == null) {
+            return;
+        }
+        float scale = Math.max(0.85f, Math.min(1.6f, GUISizeHelper.tableFont.getSize() / 12f));
+        int[] widths = {28, 110, 190, 60, 140, 150, 150, 90, 50, 110, 70, 60, 70, 80, 90};
+        int columns = table.getColumnModel().getColumnCount();
+        for (int i = 0; i < columns && i < widths.length; i++) {
+            int width = Math.round(widths[i] * scale);
+            table.getColumnModel().getColumn(i).setPreferredWidth(width);
+            table.getColumnModel().getColumn(i).setMinWidth(Math.max(24, Math.round(24 * scale)));
+        }
+        // v40: columnas de bajo valor fuera por defecto (Info, Password, Created, Quit %, Min Rating).
+        // Se quitan de mayor a menor indice para no desplazar las siguientes.
+        int[] hidden = {13, 12, 9, 8, 6};
+        for (int index : hidden) {
+            if (index < table.getColumnModel().getColumnCount()) {
+                table.removeColumn(table.getColumnModel().getColumn(index));
+            }
+        }
+        table.setShowVerticalLines(false);
+        table.setIntercellSpacing(new java.awt.Dimension(0, Math.max(1, Math.round(1 * scale))));
+        table.setFillsViewportHeight(true);
+    }
 
     private void buttonNextMessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonNextMessageActionPerformed
         synchronized (this) {

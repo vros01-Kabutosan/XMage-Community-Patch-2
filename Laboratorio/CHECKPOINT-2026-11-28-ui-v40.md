@@ -31,7 +31,9 @@
 ## Build y evidencia
 
 - Build: `mvn -B -q -DskipTests -pl Mage.Client package` → **BUILD SUCCESS** (log `LAB-UI-1.4.62-V2/build-ui-v40-package4.log`).
-- Jar cliente: `Mage.Client/target/mage-client-1.4.63.jar` → SHA256 `3B5C8830F21CE40BD5A0A60CCF68676CEC1852ACA75E813425F91424C3985151`.
+- Jar cliente (primer corte): `3B5C8830…85151`.
+- **F1-b (segundo corte)**: `HandPanel.fitToArea()` auto-ajusta las cartas al espacio real (ancho y alto; sin recorte ni scroll horizontal) y `PlayerPanelExt` oculta los contadores de veneno/energía/experiencia/rad/ticket cuando están a 0. Jar SHA256 `D52CBFF7…EC87F`.
+- **Smoke en partida OK**: agente `tools/smoke-agent` (solo laboratorio) abre New Table, crea mesa contra la IA y pulsa Start sin clics globales; partida iniciada y **captura real de la barra v2** en `capturas/20261128-ui-v40/12-partida-barra-v2.png` y `15-partida-espera.png` (mano ya sin recorte).
 - Cliente de laboratorio actualizado (backup del jar anterior en `cliente/lib/mage-client-1.4.63.jar.pre-v40`).
 - Preferencias de laboratorio: `themeSelection=Slate arcano`, `lafSelection=FlatLaf dark` (nodo `XMageLabUIv2/mage/client`).
 - Smoke lobby: arranca, conecta a 17191 como KabutosanLab, sin excepciones en `cliente-lab.log`; capturas en `capturas/20261128-ui-v40/` (`05` toolbar completo, `11` lobby oscuro final).
@@ -39,8 +41,8 @@
 
 ## Pendiente / límites verificados
 
-- **Falta smoke dentro de partida**: no se pudo automatizar el clic (SendInput/SendMessage no abren el diálogo New Table en esta sesión). La barra se ha validado por preview offscreen (render real del componente) y el jar compila; falta capturarla en una partida real antes de desplegar.
-- Ajustes de chrome restantes (F1/F2 del informe): paneles de jugador, log, carta grande, barra superior de un renglón, lobby/ventanas.
+- **Smoke en partida resuelto** con el agente de laboratorio (`tools/smoke-agent`): crea mesa contra IA y arranca la partida sin clics globales. Capturas `12` y `15`.
+- Ajustes de chrome restantes (F1/F2 del informe): paneles de jugador (rediseño completo), log, carta grande, barra superior de un renglón, lobby/ventanas.
 - La preferencia `gamePhaseBarClassic` no tiene aún casilla en Preferencias (se cambia con clic derecho); añadirla es trivial en F1.
 - i18n completa: solo chrome superior y barra de fases; el resto del cliente sigue en inglés.
 

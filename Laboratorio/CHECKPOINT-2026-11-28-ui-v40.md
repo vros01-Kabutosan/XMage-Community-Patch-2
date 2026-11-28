@@ -83,3 +83,8 @@
 - Backup en `xmage\backup-jars-1.4.63-20261128-2355_v40\cliente\`: v39c (`3A3893CE…`) y v40 inicial (`60344EC8…`).
 - Verificación post-despliegue: cliente arranca, conecta al 17171, título `XMage 1.4.63-V2`, toolbar compacta en español y lobby con columnas nuevas; se corrigió el bloque blanco del lobby en tema claro antes de cerrar. Capturas `capturas-v40-oficial-hotfix.png`.
 - El tema de la instalación sigue en `Default`; para el rediseño oscuro: Preferencias → GUI Theme = Slate arcano + L&F = FlatLaf dark (retroceso por tema/L&F).
+## Hotfix mano (2026-11-29)
+
+- Bug: la mano se reducia sola por el auto-fit de v40 (realimentacion con el espacio disponible). Se elimina itToArea y sus llamadas; la mano usa siempre el tamano configurado en Preferencias.
+- Verificacion: capturas `43-mano-t0` y `44-mano-t60` identicas (tema Default, 4K).
+- Desplegado: cliente oficial con jar `829B8744…7BE910E`; backup `…_v40\cliente\mage-client-1.4.63.jar.v40-hotfix-lobby`; servidor 17171 intacto.

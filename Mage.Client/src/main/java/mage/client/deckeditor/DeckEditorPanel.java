@@ -7,6 +7,9 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.dnd.DropTarget;
 import java.awt.event.*;
 import java.io.File;
@@ -1468,7 +1471,9 @@ public class DeckEditorPanel extends javax.swing.JPanel {
             }
         }
 
-        int ret = fcSelectDeck.showSaveDialog(this);
+        int ret = new DeckChooserDialog(this, fcSelectDeck, true,
+                AiDeckLibrary.downloadedDeckRoot().toFile(),
+                lastFolder.isEmpty() ? null : new File(lastFolder)).show();
         if (ret == JFileChooser.APPROVE_OPTION) {
             File file = fcSelectDeck.getSelectedFile();
             {
@@ -1518,16 +1523,20 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnSaveActionPerformed
 
+    /**
+     * LOAD always opens on the downloaded decks folder (sample-decks/Descargados), but the
+     * rest of the dialog is free navigation. See {@link DeckChooserDialog} for the chrome.
+     */
     private void btnLoadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoadActionPerformed
         String lastFolder = MageFrame.getPreferences().get(LAST_DECK_FOLDER, "");
-        // LOAD always opens on the downloaded decks folder (sample-decks/Descargados)
         File downloadedFolder = AiDeckLibrary.downloadedDeckRoot().toFile();
         if (downloadedFolder.isDirectory()) {
             fcSelectDeck.setCurrentDirectory(downloadedFolder);
         } else if (!lastFolder.isEmpty()) {
             fcSelectDeck.setCurrentDirectory(new File(lastFolder));
         }
-        int ret = fcSelectDeck.showOpenDialog(this);
+        File lastFolderFile = lastFolder.isEmpty() ? null : new File(lastFolder);
+        int ret = new DeckChooserDialog(this, fcSelectDeck, false, downloadedFolder, lastFolderFile).show();
         if (ret == JFileChooser.APPROVE_OPTION) {
             File file = fcSelectDeck.getSelectedFile();
             {

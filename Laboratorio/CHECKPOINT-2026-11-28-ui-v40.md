@@ -43,6 +43,7 @@
 - **F4/F2 (décimo corte)**: overlay de atajos verificado en partida (captura `32`, sin duplicados, F1/F2/F3/F4…), y `GameEndDialog` con el texto ya sin recortes (fuente y bounds ajustados, título/pestañas/botón en español). Capturas `32` y `34`. El agente de laboratorio también sabe cerrar la ventana de noticias y conceder la partida para capturar el Game End. Jar SHA256 `0DA91C5E…105D8D`.
 - **Verificación de mods (2026-11-28)**: `verificar-mods.sh` sobre `ui/v40-f0-f1` → 66 comprobaciones OK, 0 fallos; 149 ficheros del baseline + 12 nuevos del rediseño (PhaseTrackBar, ThemePalette, DialogKit, HotkeysOverlay, etc.). Ningún mod de v28–v39 perdido.
 - **F3 (undécimo corte)**: colección con etiquetas/opciones en español y colores del tema (fuera blanco fijo), aviso del libro con token de peligro; diálogo de descargas de imágenes en español y con botones primario/secundario/peligro. Jar SHA256 `36ED9E38…42D08CE`. Capturas de colección/descargas pendientes (requieren abrir esas ventanas).
+- **F2/F4 (duodécimo corte)**: Preferencias con **buscador Ctrl+F** (salta a la pestaña y enfoca el control que coincide) y bordes de prioridad de los paneles de jugador con tokens del tema (verde/rojo/ámbar). Jar SHA256 `31AE022B…198703`; Preferencias abre correctamente en el laboratorio (la captura del diálogo separado queda pendiente).
 
 ## Backlog restante (no bloqueante, para próximas iteraciones)
 

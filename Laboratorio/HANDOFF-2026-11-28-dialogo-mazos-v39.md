@@ -94,3 +94,15 @@ Copy-Item "$src\Mage.Client\target\mage-client-1.4.63.jar","$src\Mage\target\mag
 > restaurar ese backup; si hay que reconstruir, hacer `mvn clean package` y redesplegar los 5 jars
 > de cliente juntos. La regla de oro sigue siendo que LOAD empieza en Descargados. No hace falta
 > rehacer el diseño.
+
+## Actualización v39b (2026-11-28 18:52) — DESPLEGADA
+
+- Commit de código v39b: **`118b163f48`** en `upgrade/official-1.4.63V2` (pusheado).
+- Cambios: sin tooltip amarillo en la lista, cabecera/pie centrados, buscador redondeado y
+  scrollbar más visible (sin cambios de lógica; `DeckChooserBehaviorTest` 5/5 OK).
+- Build limpio (`build-v39b-clean.log`): `mage-client` SHA256 `6ED6D74E...1BD4`.
+- Backup oficial: `backup-jars-1.4.63-20261128-185039_v39b-dialogo\cliente\`; 5 jars verificados
+  idénticos al build; servidor 17171 intacto; cliente oficial relanzado y conectado.
+- Pendiente opcional: repetir el smoke de clic real en el laboratorio (en esta sesión no se pudo
+  completar por solapamiento de ventanas con el cliente oficial en uso) y, si se quiere, el LOAD
+  en vivo dentro de la instalación oficial.

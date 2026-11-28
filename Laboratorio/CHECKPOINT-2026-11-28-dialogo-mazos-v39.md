@@ -97,3 +97,39 @@ Comportamiento preservado (revisado en código y probado):
   `Instalacion-XMage\xmage\backup-jars-1.4.63-20261128-181857_v39-dialogo\cliente\` a
   `Instalacion-XMage\xmage\mage-client\lib\`.
 - Código: revertir el commit `f7f95fc35b` de la rama `upgrade/official-1.4.63V2` (2 ficheros).
+
+## Refinamiento v39b (2026-11-28 18:50, DESPLEGADO)
+
+Tras probar la v39 en la instalación oficial, Kabutosan pidió: quitar el texto amarillo que
+aparecía al pasar por encima de un mazo, centrar las letras y afinar la ventana.
+
+Cambios (mismo fichero `DeckChooserDialog.java`, commit `118b163f48`):
+
+- **Eliminado el tooltip nativo del listado**: devolvía la ruta absoluta del `.dck` y XMage lo
+  pintaba con su tooltip amarillo. Ya no hay tooltip al pasar sobre un mazo.
+- **Cabecera centrada**: kicker, título y subtítulo centrados; el ancho HTML del subtítulo se
+  calcula escalado con `GUISizeHelper` para que no parta mal con fuentes grandes.
+- **Pie reestructurado**: bloque de filtro/estado a la izquierda, ayuda de teclado centrada y
+  botones a la derecha, todo verticalmente centrado.
+- **Buscador redondeado** con anillo de foco (campo transparente y marco pintado por el contenedor).
+- **Barra de scroll más visible** (pulgar más oscuro).
+- Sin cambios de comportamiento: mismos filtros, regla Descargados, SAVE y búsqueda global.
+
+Verificación:
+
+- Previews offscreen a escala real ×1,86 en `capturas\20261128-deck-loader-ui-v3\` (v39b).
+- `DeckChooserBehaviorTest`: 5/5 escenarios OK sobre el código v39b.
+- Build limpio del reactor (`build-v39b-clean.log`, BUILD SUCCESS);
+  `mage-client-1.4.63.jar` SHA256 `6ED6D74EB21FBE8BEE2ABFFD362222E03103541CE570C977C120B83F48FD1BD4`.
+- Lab montado con ese jar. El smoke de clic real de esta iteración no se pudo completar porque la
+  ventana del laboratorio quedaba minimizada/solapada con el cliente oficial que Kabutosan estaba
+  usando; se validó con previews a escala real + test funcional (la integración real ya se validó
+  en v39).
+- Para desplegar se cerró únicamente el cliente oficial (el servidor 17171 siguió arriba y sin
+  tocar) y se relanzó después; el cliente conecta como Kabutosan a 17171.
+
+Despliegue v39b:
+
+- Backup: `Instalacion-XMage\xmage\backup-jars-1.4.63-20261128-185039_v39b-dialogo\cliente\` (5 jars).
+- Copiados los 5 jars del build limpio a `mage-client\lib` y verificados **idénticos** al build.
+- Log: `capturas\20261128-deck-loader-ui-v3\deploy-oficial-v39.log`.

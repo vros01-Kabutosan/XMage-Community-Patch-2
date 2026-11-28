@@ -170,7 +170,7 @@ implements MageClient {
     private static final String SKIP_DONE_SYMBOLS = "-skipDoneSymbols";
     private static final String DEBUG_ARG = "-debug";
     private static final String NOT_CONNECTED_TEXT = "<not connected>";
-    private static final String NOT_CONNECTED_BUTTON = "CONNECT TO SERVER";
+    private static final String NOT_CONNECTED_BUTTON = "CONECTAR AL SERVIDOR";
     private static MageFrame instance;
     private final ConnectDialog connectDialog;
     private final ErrorDialog errorDialog;
@@ -662,7 +662,8 @@ implements MageClient {
             int totalCount = this.getPanelsCount(false);
             int activeCount = this.getPanelsCount(true);
             this.switchPanelsButton.setText(SWITCH_PANELS_BUTTON_NAME + String.format(" (%d)", totalCount));
-            this.switchPanelsButton.setToolTipText(String.format("Click to switch between panels (active panels: %d of %d)", activeCount, totalCount));
+            this.switchPanelsButton.setToolTipText(String.format("Cambiar de panel (activos: %d de %d)", activeCount, totalCount));
+            this.refreshToolbarButtonWidths();
         }
     }
 
@@ -905,7 +906,7 @@ implements MageClient {
 
     public void startAutoConnect() {
         LOGGER.info((Object)("Auto-connecting to " + MagePreferences.getServerAddress()));
-        this.setConnectButtonText("AUTO-CONNECT to " + MagePreferences.getLastServerAddress());
+        this.setConnectButtonText("AUTO-CONEXIÓN a " + MagePreferences.getLastServerAddress());
         SwingUtilities.invokeLater(() -> {
             boolean isConnected = false;
             try {
@@ -1025,7 +1026,7 @@ implements MageClient {
             }
         });
         this.popupDebug.add(this.menuDebugTestCustomCode);
-        this.menuDownloadSymbols.setText("Download mana symbols");
+        this.menuDownloadSymbols.setText("Descargar símbolos de maná");
         this.menuDownloadSymbols.addActionListener(new ActionListener(){
 
             @Override
@@ -1034,7 +1035,7 @@ implements MageClient {
             }
         });
         this.popupDownload.add(this.menuDownloadSymbols);
-        this.menuDownloadImages.setText("Download card images");
+        this.menuDownloadImages.setText("Descargar imágenes de cartas");
         this.menuDownloadImages.addActionListener(new ActionListener(){
 
             @Override
@@ -1053,7 +1054,7 @@ implements MageClient {
         this.mageToolbar.setMinimumSize(new Dimension(566, 60));
         this.mageToolbar.setPreferredSize(new Dimension(614, 60));
         this.btnPreferences.setIcon(new ImageIcon(this.getClass().getResource("/menu/preferences.png")));
-        this.btnPreferences.setText("Preferences");
+        this.btnPreferences.setText("Preferencias");
         this.btnPreferences.setToolTipText("By changing the settings in the preferences window you can adjust the look and behaviour of xmage.");
         this.btnPreferences.setFocusable(false);
         this.btnPreferences.setHorizontalTextPosition(4);
@@ -1080,7 +1081,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnConnect);
         this.mageToolbar.add(this.jSeparator1);
         this.btnDeckEditor.setIcon(new ImageIcon(this.getClass().getResource("/menu/deck_editor.png")));
-        this.btnDeckEditor.setText("Deck Editor");
+        this.btnDeckEditor.setText("Editor de mazos");
         this.btnDeckEditor.setToolTipText("Start the deck editor to create or modify decks.");
         this.btnDeckEditor.setFocusable(false);
         this.btnDeckEditor.setHorizontalTextPosition(4);
@@ -1094,7 +1095,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnDeckEditor);
         this.mageToolbar.add(this.jSeparator2);
         this.btnCollectionViewer.setIcon(new ImageIcon(this.getClass().getResource("/menu/collection.png")));
-        this.btnCollectionViewer.setText("Card Viewer");
+        this.btnCollectionViewer.setText("Colección");
         this.btnCollectionViewer.setToolTipText("Card viewer to show the cards of sets. ");
         this.btnCollectionViewer.setFocusable(false);
         this.btnCollectionViewer.setHorizontalTextPosition(4);
@@ -1108,7 +1109,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnCollectionViewer);
         this.mageToolbar.add(this.jSeparator5);
         this.btnSendFeedback.setIcon(new ImageIcon(this.getClass().getResource("/menu/feedback.png")));
-        this.btnSendFeedback.setText("Feedback");
+        this.btnSendFeedback.setText("Comentarios");
         this.btnSendFeedback.setToolTipText("Send some feedback to the developers.");
         this.btnSendFeedback.setFocusable(false);
         this.btnSendFeedback.setHorizontalTextPosition(4);
@@ -1122,7 +1123,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnSendFeedback);
         this.mageToolbar.add(this.jSeparator6);
         this.btnDownload.setIcon(new ImageIcon(this.getClass().getResource("/menu/images.png")));
-        this.btnDownload.setText("Download");
+        this.btnDownload.setText("Descargar");
         this.btnDownload.setToolTipText("Download cards images and mana symbols");
         this.btnDownload.setFocusable(false);
         this.btnDownload.setHorizontalTextPosition(4);
@@ -1136,7 +1137,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnDownload);
         this.mageToolbar.add(this.jSeparatorSymbols);
         this.btnAbout.setIcon(new ImageIcon(this.getClass().getResource("/menu/about.png")));
-        this.btnAbout.setText("About");
+        this.btnAbout.setText("Acerca de");
         this.btnAbout.setToolTipText("About app");
         this.btnAbout.setFocusable(false);
         this.btnAbout.setHorizontalTextPosition(4);
@@ -1150,7 +1151,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnAbout);
         this.mageToolbar.add(this.jSeparator7);
         this.btnDebug.setIcon(new ImageIcon(this.getClass().getResource("/menu/connect.png")));
-        this.btnDebug.setText("Debug");
+        this.btnDebug.setText("Depuración");
         this.btnDebug.setToolTipText("Show debug tools");
         this.btnDebug.setFocusable(false);
         this.btnDebug.setVerticalTextPosition(3);
@@ -1165,7 +1166,7 @@ implements MageClient {
         this.mageToolbar.add(this.separatorDebug);
         this.jMemUsageLabel.setHorizontalAlignment(2);
         this.jMemUsageLabel.setIcon(new ImageIcon(this.getClass().getResource("/menu/memory.png")));
-        this.jMemUsageLabel.setText("100% Free mem");
+        this.jMemUsageLabel.setText("Memoria libre: 100 %");
         this.jMemUsageLabel.setFocusable(false);
         this.jMemUsageLabel.setHorizontalTextPosition(4);
         this.btnExitMatchToolbar = new JButton("SALIR");
@@ -1539,6 +1540,7 @@ implements MageClient {
     public void setConnectButtonText(String status) {
         this.btnConnect.setText(status);
         this.btnConnect.invalidate();
+        this.refreshToolbarButtonWidths();
     }
 
     public static MageUI getUI() {
@@ -1798,6 +1800,25 @@ implements MageClient {
         this.repaint();
     }
 
+    /**
+     * v40: los textos dinamicos de la barra (panel activo, usuario@servidor) cambian
+     * despues del calculo de tamanos; recalcular el ancho preferido evita recortes.
+     */
+    private void refreshToolbarButtonWidths() {
+        if (this.mageToolbar == null) {
+            return;
+        }
+        for (Component component : this.mageToolbar.getComponents()) {
+            if (component instanceof JButton || component instanceof JToggleButton) {
+                Dimension pref = component.getPreferredSize();
+                component.setMinimumSize(new Dimension(pref.width, pref.height));
+                component.setMaximumSize(new Dimension(pref.width, pref.height));
+            }
+        }
+        this.mageToolbar.revalidate();
+        this.mageToolbar.repaint();
+    }
+
     private void setGUISize() {
         Font font = GUISizeHelper.dialogFont;
         this.mageToolbar.setFont(font);
@@ -1813,8 +1834,14 @@ implements MageClient {
                 component.setFont(font);
                 d = component.getPreferredSize();
                 d.height = newHeight;
-                component.setMinimumSize(d);
-                component.setMaximumSize(d);
+                if (component instanceof JLabel) {
+                    // la etiqueta de memoria cambia de texto periodicamente
+                    component.setMinimumSize(new Dimension(0, d.height));
+                    component.setMaximumSize(new Dimension(Short.MAX_VALUE, d.height));
+                } else {
+                    component.setMinimumSize(d);
+                    component.setMaximumSize(d);
+                }
             }
             if (!(component instanceof JToolBar.Separator)) continue;
             d = component.getPreferredSize();
@@ -1822,6 +1849,7 @@ implements MageClient {
             component.setMinimumSize(d);
             component.setMaximumSize(d);
         }
+        this.refreshToolbarButtonWidths();
         Dimension toolbarExitSize = new Dimension(150, newHeight);
         this.btnExitMatchToolbar.setPreferredSize(toolbarExitSize);
         this.btnExitMatchToolbar.setMinimumSize(toolbarExitSize);
@@ -1861,7 +1889,7 @@ implements MageClient {
         skipSmallSymbolGenerationForExisting = false;
         debugMode = false;
         guiModalModeEnabled = false;
-        SWITCH_PANELS_BUTTON_NAME = "Switch panels";
+        SWITCH_PANELS_BUTTON_NAME = "Paneles";
         CHATS = new HashMap<UUID, ChatPanelBasic>();
         GAMES = new HashMap<UUID, GamePanel>();
         DRAFTS = new HashMap<UUID, DraftPanel>();

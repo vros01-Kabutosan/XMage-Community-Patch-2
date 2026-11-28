@@ -160,10 +160,43 @@ public enum ThemeType {
             Color.BLACK,                // cardIconsStrokeColor
             new Color(0, 78, 97),       // cardIconsTextColor
             new Color(220, 220, 220)    // textColor
+    ),
+    /**
+     * v40: tema oscuro por defecto para la UI v2. Usa los botones e iconos de fase
+     * del tema Carbon Fiber (ya oscuros) pero conserva el arte de fondo historico
+     * (dragon) mediante backgroundPathOverride, y aplica la paleta Slate arcano.
+     */
+    SLATE_ARCANO("Slate arcano",
+            "carbon_fiber-theme/",
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            new Color(47, 55, 80),      // buttons, scrollbar background, disabled inputs
+            new Color(18, 22, 31),      // window background
+            new Color(27, 33, 48),      // inputs, table rows
+            new Color(35, 42, 59),      // tooltips
+            new Color(11, 14, 20),      // title bars, scrollbar foreground
+            new Color(18, 22, 31),      // mageToolbar
+            new Color(27, 33, 48, 225), // playerPanel_inactiveBackgroundColor
+            new Color(30, 74, 58, 230), // playerPanel_activeBackgroundColor
+            new Color(58, 31, 36, 230), // playerPanel_deadBackgroundColor
+            new Color(27, 33, 48, 250), // deckEditorToolbarBackgroundColor
+            new Color(47, 55, 80),      // cardIconsFillColor
+            new Color(5, 7, 11),        // cardIconsStrokeColor
+            new Color(230, 233, 242),   // cardIconsTextColor
+            new Color(230, 233, 242),   // textColor
+            null,                       // background: usa la textura oscura del tema
+            ""                          // battle background: conserva el arte del dragon
     );
 
     private final String name;
     private final String path;
+    private final String backgroundPathOverride;
+    private final String battleBackgroundPathOverride;
     private final boolean hasBackground;
     private final boolean hasLoginBackground;
     private final boolean hasBattleBackground;
@@ -213,8 +246,83 @@ public enum ThemeType {
               Color cardIconsTextColor,
 	          Color textColor
     ) {
+        this(name, path, hasBackground, hasLoginBackground, hasBattleBackground, hasSkipButtons,
+                hasPhaseIcons, hasWinLossImages, shortcutsVisibleForSkipButtons, nimbusBlueGrey,
+                control, nimbusLightBackground, info, nimbusBase, mageToolbar,
+                playerPanel_inactiveBackgroundColor, playerPanel_activeBackgroundColor,
+                playerPanel_deadBackgroundColor, deckEditorToolbarBackgroundColor,
+                cardIconsFillColor, cardIconsStrokeColor, cardIconsTextColor, textColor, null);
+    }
+
+    /**
+     * v40: variante con carpeta propia solo para los fondos (el resto de assets sigue
+     * usando {@code path}). Permite un tema oscuro con botones oscuros sin perder el
+     * arte de mesa historico.
+     */
+    ThemeType(String name,
+              String path,
+              boolean hasBackground,
+              boolean hasLoginBackground,
+              boolean hasBattleBackground,
+              boolean hasSkipButtons,
+              boolean hasPhaseIcons,
+              boolean hasWinLossImages,
+              boolean shortcutsVisibleForSkipButtons,
+              Color nimbusBlueGrey,
+              Color control,
+              Color nimbusLightBackground,
+              Color info,
+              Color nimbusBase,
+              Color mageToolbar,
+              Color playerPanel_inactiveBackgroundColor,
+              Color playerPanel_activeBackgroundColor,
+              Color playerPanel_deadBackgroundColor,
+			  Color deckEditorToolbarBackgroundColor,
+              Color cardIconsFillColor,
+              Color cardIconsStrokeColor,
+              Color cardIconsTextColor,
+	          Color textColor,
+              String backgroundPathOverride
+    ) {
+        this(name, path, hasBackground, hasLoginBackground, hasBattleBackground, hasSkipButtons,
+                hasPhaseIcons, hasWinLossImages, shortcutsVisibleForSkipButtons, nimbusBlueGrey,
+                control, nimbusLightBackground, info, nimbusBase, mageToolbar,
+                playerPanel_inactiveBackgroundColor, playerPanel_activeBackgroundColor,
+                playerPanel_deadBackgroundColor, deckEditorToolbarBackgroundColor,
+                cardIconsFillColor, cardIconsStrokeColor, cardIconsTextColor, textColor,
+                backgroundPathOverride, null);
+    }
+
+    ThemeType(String name,
+              String path,
+              boolean hasBackground,
+              boolean hasLoginBackground,
+              boolean hasBattleBackground,
+              boolean hasSkipButtons,
+              boolean hasPhaseIcons,
+              boolean hasWinLossImages,
+              boolean shortcutsVisibleForSkipButtons,
+              Color nimbusBlueGrey,
+              Color control,
+              Color nimbusLightBackground,
+              Color info,
+              Color nimbusBase,
+              Color mageToolbar,
+              Color playerPanel_inactiveBackgroundColor,
+              Color playerPanel_activeBackgroundColor,
+              Color playerPanel_deadBackgroundColor,
+			  Color deckEditorToolbarBackgroundColor,
+              Color cardIconsFillColor,
+              Color cardIconsStrokeColor,
+              Color cardIconsTextColor,
+	          Color textColor,
+              String backgroundPathOverride,
+              String battleBackgroundPathOverride
+    ) {
         this.name = name;
         this.path = path;
+        this.backgroundPathOverride = backgroundPathOverride;
+        this.battleBackgroundPathOverride = battleBackgroundPathOverride;
         this.hasBackground = hasBackground;
         this.hasLoginBackground = hasLoginBackground;
         this.hasBattleBackground = hasBattleBackground;
@@ -384,6 +492,9 @@ public enum ThemeType {
     }
 
     public String getBackgroundPath() {
+        if (backgroundPathOverride != null) {
+            return "/background/" + backgroundPathOverride + "background.png";
+        }
         if (hasBackground) {
             return getImagePath("background", "background.png");
         } else {
@@ -392,6 +503,9 @@ public enum ThemeType {
     }
 
     public String getLoginBackgroundPath() {
+        if (backgroundPathOverride != null) {
+            return "/background/" + backgroundPathOverride + "background.png";
+        }
         if (hasLoginBackground) {
             return getImagePath("background", "login-background.png");
         } else {
@@ -400,6 +514,9 @@ public enum ThemeType {
     }
 
     public String getBattleBackgroundPath() {
+        if (battleBackgroundPathOverride != null) {
+            return "/background/" + battleBackgroundPathOverride + "battle-background.png";
+        }
         if (hasBattleBackground) {
             return getImagePath("background", "battle-background.png");
         } else {

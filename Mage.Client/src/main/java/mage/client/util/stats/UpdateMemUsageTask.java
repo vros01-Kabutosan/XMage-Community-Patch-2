@@ -62,7 +62,7 @@ public class UpdateMemUsageTask extends SwingWorker<Void, MemoryStats> {
                     percent = Math.round((used * 100) / max);
                 }
 
-                jLabelToDisplayInfo.setText("Memory used: " + percent + "% (" + used + " of " + max + " MB)");
+                jLabelToDisplayInfo.setText("Memoria usada: " + percent + "% (" + used + " de " + max + " MB)");
                 String warning = "";
                 String optimizeHint = "<br><br>If you see low memory warning and have free system memory then try to increase max limit in launcher settings:<br>"
                         + " - Go to <i>launcher -> settings -> java tab</i>;<br>"

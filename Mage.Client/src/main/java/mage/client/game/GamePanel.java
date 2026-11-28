@@ -335,6 +335,11 @@ extends JPanel {
     private JPanel jPhases;
     private JPanel phasesContainer;
     private JPanel phaseSummaryBar;
+    // v40: barra de fases moderna (7 hitos) + host conmutable con la clasica.
+    private PhaseTrackBar phaseTrackBar;
+    private JPanel phaseBarHost;
+    private boolean phaseBarClassic;
+    private static final String PREF_PHASE_BAR_CLASSIC = "gamePhaseBarClassic";
     private JLabel txtHoldPriority;
     private boolean imagePanelState;
 
@@ -406,7 +411,27 @@ extends JPanel {
         pnlCommandsFeedbackAndHand.add((Component)this.feedbackPanel, "North");
         JPanel pnlPhaseAndHand = new JPanel(new BorderLayout());
         pnlPhaseAndHand.setOpaque(false);
-        pnlPhaseAndHand.add((Component)this.phaseSummaryBar, "South");
+        // v40: la barra de fases moderna se puede conmutar desde el clic derecho.
+        // La clasica sigue existiendo intacta como red de seguridad.
+        this.phaseBarClassic = this.readPhaseBarClassicPref();
+        this.phaseTrackBar = new PhaseTrackBar(new PhaseTrackBar.Listener() {
+            @Override
+            public void onPhaseClick(String phaseId, String skipKey) {
+                if (GamePanel.this.isUserImputActive()) {
+                    return;
+                }
+                GamePanel.this.runPhaseFusionShortcut(skipKey);
+            }
+
+            @Override
+            public void onToggleBarStyle() {
+                GamePanel.this.togglePhaseBarMode();
+            }
+        });
+        this.phaseBarHost = new JPanel(new BorderLayout());
+        this.phaseBarHost.setOpaque(false);
+        this.updatePhaseBarMode();
+        pnlPhaseAndHand.add((Component)this.phaseBarHost, "South");
         this.handContainer.setBorder(BorderFactory.createEmptyBorder(0, 0, 4, 0));
         pnlPhaseAndHand.add((Component)this.handContainer, "Center");
         pnlCommandsFeedbackAndHand.add((Component)pnlPhaseAndHand, "Center");
@@ -487,6 +512,7 @@ extends JPanel {
                     GamePanel.xcpForceLayoutTree(GamePanel.this);
                     GamePanel.this.xcpRefreshBattlefields();
                     GamePanel.this.xcpRevalidateAncestors();
+                    GamePanel.this.updatePhaseSummaryBounds();
                     GamePanel.this.repaint();
                 });
                 SwingUtilities.invokeLater(() -> SwingUtilities.invokeLater(() -> {
@@ -760,6 +786,12 @@ extends JPanel {
         this.jPhases.setPreferredSize(new Dimension(fullPhaseWidth, vGap * this.phaseButtons.size() + buttonSize * this.phaseButtons.size()));
         this.jPhases.setMaximumSize(new Dimension(fullPhaseWidth, Short.MAX_VALUE));
         this.phaseButtons.forEach((phaseName, phaseButton) -> phaseButton.setPreferredSize(new Dimension(buttonSize, buttonSize)));
+        if (this.phaseTrackBar != null) {
+            this.phaseTrackBar.refreshMetrics();
+        }
+        if (this.phaseBarHost != null) {
+            this.phaseBarHost.revalidate();
+        }
         if (this.lastGameData.game != null) {
             this.updateActivePhase(this.lastGameData.game.getStep());
         }
@@ -818,6 +850,9 @@ extends JPanel {
             Rectangle buttonRect = new Rectangle(buttonImage.getWidth(null), buttonImage.getHeight(null));
             phaseButton.update(phaseButton.getText(), buttonImage, buttonImage, buttonImage, buttonImage, buttonRect);
         });
+        if (this.phaseTrackBar != null) {
+            this.phaseTrackBar.refreshMetrics();
+        }
         if (this.lastGameData.game != null) {
             this.lastGameData.game.getPlayers().forEach(player -> {
                 PlayAreaPanel playPanel = this.players.getOrDefault(player.getPlayerId(), null);
@@ -2202,6 +2237,10 @@ extends JPanel {
                 cell.setHighlightColor(null);
             }
         }
+        if (this.phaseTrackBar != null) {
+            this.phaseTrackBar.setPhase(summaryPhase);
+            this.phaseTrackBar.setSkipTargets(skipTargets);
+        }
         this.updatePhaseSummaryBounds();
         this.phaseSummaryBar.repaint();
     }
@@ -2210,14 +2249,59 @@ extends JPanel {
         boolean visible = this.handContainer != null
                 && this.handContainer.isShowing()
                 && this.handContainer.getWidth() >= 280;
-        if (this.phaseSummaryBar.isVisible() != visible) {
+        boolean changed = false;
+        if (this.phaseSummaryBar != null && this.phaseSummaryBar.isVisible() != visible) {
             this.phaseSummaryBar.setVisible(visible);
-            Container parent = this.phaseSummaryBar.getParent();
+            changed = true;
+        }
+        if (this.phaseTrackBar != null && this.phaseTrackBar.isVisible() != visible) {
+            this.phaseTrackBar.setVisible(visible);
+            changed = true;
+        }
+        if (changed) {
+            Container parent = this.phaseBarHost != null ? this.phaseBarHost : this.phaseSummaryBar.getParent();
             if (parent != null) {
                 parent.revalidate();
                 parent.repaint();
             }
         }
+    }
+
+    // v40: barra de fases moderna <-> clasica (persistido en preferencias).
+    private boolean readPhaseBarClassicPref() {
+        try {
+            return Boolean.parseBoolean(mage.client.MageFrame.getPreferences()
+                    .get(PREF_PHASE_BAR_CLASSIC, "false"));
+        } catch (Throwable ignore) {
+            return false;
+        }
+    }
+
+    private void togglePhaseBarMode() {
+        this.phaseBarClassic = !this.phaseBarClassic;
+        try {
+            mage.client.MageFrame.getPreferences().put(PREF_PHASE_BAR_CLASSIC,
+                    this.phaseBarClassic ? "true" : "false");
+            mage.client.MageFrame.getPreferences().flush();
+        } catch (Throwable ignore) {
+            // si no se puede persistir, el cambio sigue activo en esta sesion
+        }
+        this.updatePhaseBarMode();
+    }
+
+    private void updatePhaseBarMode() {
+        if (this.phaseBarHost == null || this.phaseSummaryBar == null || this.phaseTrackBar == null) {
+            return;
+        }
+        this.phaseBarHost.removeAll();
+        if (this.phaseBarClassic) {
+            this.phaseBarHost.add((Component) this.phaseSummaryBar, BorderLayout.CENTER);
+        } else {
+            this.phaseBarHost.add((Component) this.phaseTrackBar, BorderLayout.CENTER);
+        }
+        this.updatePhaseSummaryBounds();
+        this.phaseBarHost.revalidate();
+        this.phaseBarHost.repaint();
     }
 
     public void onDeactivated() {
@@ -3496,6 +3580,10 @@ extends JPanel {
             cell.addMouseListener(new MouseAdapter(){
                 @Override
                 public void mouseClicked(MouseEvent evt) {
+                    if (SwingUtilities.isRightMouseButton(evt)) {
+                        GamePanel.this.togglePhaseBarMode();
+                        return;
+                    }
                     if (SwingUtilities.isLeftMouseButton(evt)) {
                         String skipKey = PHASE_FUSION_SKIP_KEYS.get(pfPhase);
                         if (skipKey != null) {

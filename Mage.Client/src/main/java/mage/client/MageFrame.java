@@ -1060,7 +1060,7 @@ implements MageClient {
         this.mageToolbar.setMaximumSize(new Dimension(614, 60));
         this.mageToolbar.setMinimumSize(new Dimension(566, 60));
         this.mageToolbar.setPreferredSize(new Dimension(614, 60));
-        this.btnPreferences.setIcon(new ImageIcon(this.getClass().getResource("/menu/preferences.png")));
+        this.btnPreferences.setIcon(loadMenuIcon("preferences.png"));
         this.btnPreferences.setText("Preferencias");
         this.btnPreferences.setToolTipText("By changing the settings in the preferences window you can adjust the look and behaviour of xmage.");
         this.btnPreferences.setFocusable(false);
@@ -1074,7 +1074,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnPreferences);
         this.mageToolbar.add(this.jSeparator4);
-        this.btnConnect.setIcon(new ImageIcon(this.getClass().getResource("/menu/connect.png")));
+        this.btnConnect.setIcon(loadMenuIcon("connect.png"));
         this.btnConnect.setToolTipText("Connect to or disconnect from a XMage server.");
         this.btnConnect.setFocusable(false);
         this.btnConnect.setHorizontalTextPosition(4);
@@ -1087,7 +1087,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnConnect);
         this.mageToolbar.add(this.jSeparator1);
-        this.btnDeckEditor.setIcon(new ImageIcon(this.getClass().getResource("/menu/deck_editor.png")));
+        this.btnDeckEditor.setIcon(loadMenuIcon("deck_editor.png"));
         this.btnDeckEditor.setText("Editor de mazos");
         this.btnDeckEditor.setToolTipText("Start the deck editor to create or modify decks.");
         this.btnDeckEditor.setFocusable(false);
@@ -1101,7 +1101,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnDeckEditor);
         this.mageToolbar.add(this.jSeparator2);
-        this.btnCollectionViewer.setIcon(new ImageIcon(this.getClass().getResource("/menu/collection.png")));
+        this.btnCollectionViewer.setIcon(loadMenuIcon("collection.png"));
         this.btnCollectionViewer.setText("Colección");
         this.btnCollectionViewer.setToolTipText("Card viewer to show the cards of sets. ");
         this.btnCollectionViewer.setFocusable(false);
@@ -1115,7 +1115,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnCollectionViewer);
         this.mageToolbar.add(this.jSeparator5);
-        this.btnSendFeedback.setIcon(new ImageIcon(this.getClass().getResource("/menu/feedback.png")));
+        this.btnSendFeedback.setIcon(loadMenuIcon("feedback.png"));
         this.btnSendFeedback.setText("Comentarios");
         this.btnSendFeedback.setToolTipText("Send some feedback to the developers.");
         this.btnSendFeedback.setFocusable(false);
@@ -1129,7 +1129,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnSendFeedback);
         this.mageToolbar.add(this.jSeparator6);
-        this.btnDownload.setIcon(new ImageIcon(this.getClass().getResource("/menu/images.png")));
+        this.btnDownload.setIcon(loadMenuIcon("images.png"));
         this.btnDownload.setText("Descargar");
         this.btnDownload.setToolTipText("Download cards images and mana symbols");
         this.btnDownload.setFocusable(false);
@@ -1143,7 +1143,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnDownload);
         this.mageToolbar.add(this.jSeparatorSymbols);
-        this.btnAbout.setIcon(new ImageIcon(this.getClass().getResource("/menu/about.png")));
+        this.btnAbout.setIcon(loadMenuIcon("about.png"));
         this.btnAbout.setText("Acerca de");
         this.btnAbout.setToolTipText("About app");
         this.btnAbout.setFocusable(false);
@@ -1157,7 +1157,7 @@ implements MageClient {
         });
         this.mageToolbar.add(this.btnAbout);
         this.mageToolbar.add(this.jSeparator7);
-        this.btnDebug.setIcon(new ImageIcon(this.getClass().getResource("/menu/connect.png")));
+        this.btnDebug.setIcon(loadMenuIcon("connect.png"));
         this.btnDebug.setText("Depuración");
         this.btnDebug.setToolTipText("Show debug tools");
         this.btnDebug.setFocusable(false);
@@ -1172,7 +1172,7 @@ implements MageClient {
         this.mageToolbar.add(this.btnDebug);
         this.mageToolbar.add(this.separatorDebug);
         this.jMemUsageLabel.setHorizontalAlignment(2);
-        this.jMemUsageLabel.setIcon(new ImageIcon(this.getClass().getResource("/menu/memory.png")));
+        this.jMemUsageLabel.setIcon(loadMenuIcon("memory.png"));
         this.jMemUsageLabel.setText("Memoria libre: 100 %");
         this.jMemUsageLabel.setFocusable(false);
         this.jMemUsageLabel.setHorizontalTextPosition(4);
@@ -1848,6 +1848,26 @@ implements MageClient {
         item.addActionListener(evt -> source.doClick());
         menu.add(item);
         menu.setFont(GUISizeHelper.dialogFont);
+    }
+
+    /** v40: iconos de la barra escalados al tamano de GUI (antes 16 px fijos). */
+    private ImageIcon loadMenuIcon(String fileName) {
+        java.net.URL url = MageFrame.class.getResource("/menu/" + fileName);
+        if (url == null) {
+            return new ImageIcon();
+        }
+        ImageIcon base = new ImageIcon(url);
+        int size = Math.max(16, Math.round(16f * GUISizeHelper.dialogGuiScale));
+        if (base.getIconWidth() == size) {
+            return base;
+        }
+        java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(size, size, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        java.awt.Graphics2D g = image.createGraphics();
+        g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+        g.drawImage(base.getImage(), 0, 0, size, size, null);
+        g.dispose();
+        return new ImageIcon(image);
     }
 
     private void refreshToolbarButtonWidths() {

@@ -7,6 +7,7 @@ import mage.client.SessionHandler;
 import mage.client.preference.MagePreferences;
 import mage.client.util.AppUtil;
 import mage.client.util.ClientDefaultSettings;
+import mage.client.util.gui.DialogKit;
 import mage.client.util.GUISizeHelper;
 import mage.client.util.gui.countryBox.CountryItemEditor;
 import mage.remote.Connection;
@@ -48,6 +49,12 @@ public class ConnectDialog extends MageDialog {
 
     public ConnectDialog() {
         initComponents();
+
+        // v40: jerarquia visual de acciones
+        DialogKit.styleButton(btnConnect, DialogKit.Role.PRIMARY);
+        DialogKit.styleButton(btnCancel, DialogKit.Role.SECONDARY);
+        DialogKit.styleButton(btnRegister, DialogKit.Role.SECONDARY);
+        DialogKit.styleButton(btnForgotPassword, DialogKit.Role.SECONDARY);
 
         this.txtServer.addActionListener(connectAction);
         this.txtPort.addActionListener(connectAction);
@@ -278,21 +285,21 @@ public class ConnectDialog extends MageDialog {
 
         lblServer.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblServer.setLabelFor(txtServer);
-        lblServer.setText("Server name:");
+        lblServer.setText("Servidor:");
 
         lblUserName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblUserName.setLabelFor(txtUserName);
-        lblUserName.setText("Username:");
+        lblUserName.setText("Usuario:");
 
         lblPassword.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblPassword.setLabelFor(txtPassword);
-        lblPassword.setText("Password:");
+        lblPassword.setText("Contraseña:");
 
         lblFlag.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblFlag.setLabelFor(txtUserName);
-        lblFlag.setText("User's flag:");
+        lblFlag.setText("Bandera:");
 
-        chkAutoConnect.setText("Automatically connect to this server next time");
+        chkAutoConnect.setText("Conectar automáticamente a este servidor la próxima vez");
         chkAutoConnect.setToolTipText("<HTML>If active this connect dialog will not be shown if you choose to connect.<br>\nInstead XMage tries to connect to the last server you were connected to.");
         chkAutoConnect.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -300,7 +307,7 @@ public class ConnectDialog extends MageDialog {
             }
         });
 
-        jProxySettingsButton.setText("Proxy Settings...");
+        jProxySettingsButton.setText("Configuración de proxy...");
         jProxySettingsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jProxySettingsButtonActionPerformed(evt);
@@ -308,7 +315,7 @@ public class ConnectDialog extends MageDialog {
         });
 
         btnConnect.setFont(GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD)); // v34: scaled dialog font instead of fixed Tahoma bold
-        btnConnect.setText("Connect to server");
+        btnConnect.setText("Conectar al servidor");
         btnConnect.setMargin(new java.awt.Insets(2, 2, 2, 2));
         btnConnect.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -316,7 +323,7 @@ public class ConnectDialog extends MageDialog {
             }
         });
 
-        btnCancel.setText("Cancel");
+        btnCancel.setText("Cancelar");
         btnCancel.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnCancel.setMargin(new java.awt.Insets(2, 2, 2, 2));
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
@@ -325,7 +332,7 @@ public class ConnectDialog extends MageDialog {
             }
         });
 
-        btnRegister.setText("Register new user...");
+        btnRegister.setText("Registrar usuario...");
         btnRegister.setToolTipText("<html>XMage now supports user authentication.<br>Register your account before you log in.<html>");
         btnRegister.setMargin(new java.awt.Insets(2, 2, 2, 2));
         btnRegister.addActionListener(new java.awt.event.ActionListener() {
@@ -334,7 +341,7 @@ public class ConnectDialog extends MageDialog {
             }
         });
 
-        btnForgotPassword.setText("Forgot password...");
+        btnForgotPassword.setText("Olvidé la contraseña...");
         btnForgotPassword.setToolTipText("<html>You can reset your password if you have registered<br>your account with an email address.</html>");
         btnForgotPassword.setMargin(new java.awt.Insets(2, 2, 2, 2));
         btnForgotPassword.addActionListener(new java.awt.event.ActionListener() {
@@ -345,7 +352,7 @@ public class ConnectDialog extends MageDialog {
 
         lblFastConnect.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblFastConnect.setLabelFor(btnFindMain);
-        lblFastConnect.setText("Connect to:");
+        lblFastConnect.setText("Conectar a:");
         lblFastConnect.setName(""); // NOI18N
 
         panelFlag.setMinimumSize(new java.awt.Dimension(50, 33));
@@ -422,7 +429,7 @@ public class ConnectDialog extends MageDialog {
             }
         });
 
-        btnFindOther.setText("Other...");
+        btnFindOther.setText("Otro...");
         btnFindOther.setToolTipText("Choose server from full servers list");
         btnFindOther.setEnabled(false);
         btnFindOther.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -487,10 +494,10 @@ public class ConnectDialog extends MageDialog {
         });
 
         lblPort.setLabelFor(txtPort);
-        lblPort.setText("Port:");
+        lblPort.setText("Puerto:");
 
         btnCheckStatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/flags/world.png"))); // NOI18N
-        btnCheckStatus.setText("Check online status");
+        btnCheckStatus.setText("Comprobar estado");
         btnCheckStatus.setToolTipText("Go to servers online statuses page");
         btnCheckStatus.setAlignmentY(0.0F);
         btnCheckStatus.setEnabled(false);
@@ -527,14 +534,14 @@ public class ConnectDialog extends MageDialog {
                     .addComponent(btnCheckStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
-        btnWhatsNew.setText("Show what's new");
+        btnWhatsNew.setText("Novedades");
         btnWhatsNew.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnWhatsNewActionPerformed(evt);
             }
         });
 
-        jLabel1.setText("(use empty password for servers without registration)");
+        jLabel1.setText("(deja la contraseña vacía en servidores sin registro)");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -698,7 +705,7 @@ public class ConnectDialog extends MageDialog {
         @Override
         protected Boolean doInBackground() throws Exception {
             SwingUtilities.invokeLater(() -> {
-                lblStatus.setText("Connecting...");
+                lblStatus.setText("Conectando...");
                 setConnectButtonsState(false);
             });
             result = MageFrame.connect(connection);
@@ -713,7 +720,7 @@ public class ConnectDialog extends MageDialog {
 
                 SwingUtilities.invokeLater(() -> {
                     if (result) {
-                        lblStatus.setText("Connected");
+                        lblStatus.setText("Conectado");
 
                         // for ux: after connection client can load additional resources and data,
                         // so the connection dialog will be visible all that time

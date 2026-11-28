@@ -11,6 +11,7 @@ import mage.client.MageFrame;
 import mage.client.cards.*;
 import mage.client.constants.Constants.SortBy;
 import mage.client.dialog.PreferencesDialog;
+import mage.client.themes.ThemePalette;
 import mage.client.deckeditor.table.TableModel;
 import mage.client.dialog.CheckBoxList;
 import mage.client.util.GUISizeHelper;
@@ -121,18 +122,20 @@ public class CardSelector extends javax.swing.JPanel implements ComponentListene
         mainModel.addListeners(mainTable);
 
         mainTable.setModel(mainModel);
-        mainTable.setForeground(Color.white);
+        // v40: texto del tema (antes blanco fijo) y tabla plana con anchos legibles
+        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        mainTable.setForeground(palette.text);
+        mainTable.setShowVerticalLines(false);
+        mainTable.setIntercellSpacing(new java.awt.Dimension(0, 1));
+        mainTable.setFillsViewportHeight(true);
         DefaultTableCellRenderer myRenderer = (DefaultTableCellRenderer) mainTable.getDefaultRenderer(String.class);
         myRenderer.setBackground(new Color(0, 0, 0, 100));
         mainTable.getColumnModel().getColumn(0).setMaxWidth(0);
         mainTable.getColumnModel().getColumn(0).setPreferredWidth(10);
-        mainTable.getColumnModel().getColumn(1).setPreferredWidth(110);
-        mainTable.getColumnModel().getColumn(2).setPreferredWidth(90);
-        mainTable.getColumnModel().getColumn(3).setPreferredWidth(50);
-        mainTable.getColumnModel().getColumn(4).setPreferredWidth(170);
-        mainTable.getColumnModel().getColumn(5).setPreferredWidth(30);
-        mainTable.getColumnModel().getColumn(6).setPreferredWidth(15);
-        mainTable.getColumnModel().getColumn(7).setPreferredWidth(15);
+        int[] selectorWidths = {10, 220, 150, 70, 300, 60, 60, 60, 60};
+        for (int i = 1; i < mainTable.getColumnModel().getColumnCount() && i < selectorWidths.length; i++) {
+            mainTable.getColumnModel().getColumn(i).setPreferredWidth(selectorWidths[i]);
+        }
 
         // new mana render (svg support)
         mainTable.getColumnModel().getColumn(mainModel.COLUMN_INDEX_COST).setCellRenderer(new ManaSymbolsCellRenderer());

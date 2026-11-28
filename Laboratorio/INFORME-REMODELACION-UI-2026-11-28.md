@@ -565,7 +565,7 @@ Estimaciones orientativas de trabajo enfocado; cada fase termina con build limpi
 
 ## 13. Entrega final del rediseño (2026-11-28)
 
-**Estado:** F0–F4 implementados y verificados en el laboratorio; la instalación oficial no se ha tocado. Rama `ui/v40-f0-f1`, jar cliente `FC8A6F0E…8520AB` (última build), capturas en `LAB-UI-1.4.62-V2\capturas\20261128-ui-v40\`, `verificar-mods.sh` = 66 OK / 0 fallos.
+**Estado:** F0–F4 implementados y verificados en el laboratorio; la instalación oficial no se ha tocado. Rama `ui/v40-f0-f1`, jar cliente `60344EC8…E3C766` (última build), capturas en `LAB-UI-1.4.62-V2\capturas\20261128-ui-v40\`, `verificar-mods.sh` = 66 OK / 0 fallos.
 
 | Área | Entregado |
 |---|---|

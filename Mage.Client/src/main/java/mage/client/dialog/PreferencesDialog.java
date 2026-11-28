@@ -689,6 +689,11 @@ public class PreferencesDialog extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         setResizable(true);
+        // v40: Ctrl+F = buscador de opciones
+        this.getRootPane().registerKeyboardAction(e -> showPreferencesSearch(),
+                KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK),
+                JComponent.WHEN_IN_FOCUSED_WINDOW);
+        this.tabsPanel.setToolTipText("Ctrl+F: buscar una opcion por texto");
 
         txtImageFolderPath.setEditable(false);
         cbProxyType.setModel(new DefaultComboBoxModel<>(Connection.ProxyType.values()));
@@ -764,6 +769,77 @@ public class PreferencesDialog extends javax.swing.JDialog {
 
         cbPreferredImageLanguage.setModel(new DefaultComboBoxModel<>(CardLanguage.toList()));
         cbCardRenderImageFallback.setModel(new DefaultComboBoxModel<>(CardRenderMode.toList()));
+    }
+
+    /**
+     * v40: buscador de opciones (Ctrl+F). Salta a la pestana que contiene el texto
+     * y enfoca/desplaza hasta el control encontrado.
+     */
+    private void showPreferencesSearch() {
+        Object answer = JOptionPane.showInputDialog(this, "Buscar opcion (texto):",
+                "Buscar en Preferencias", JOptionPane.QUESTION_MESSAGE, null, null, "");
+        if (answer == null) {
+            return;
+        }
+        String query = answer.toString().trim().toLowerCase(java.util.Locale.ENGLISH);
+        if (query.isEmpty()) {
+            return;
+        }
+        for (int i = 0; i < this.tabsPanel.getTabCount(); i++) {
+            Component tab = this.tabsPanel.getComponentAt(i);
+            Component match = findMatchingComponent(tab, query);
+            if (match != null) {
+                this.tabsPanel.setSelectedIndex(i);
+                final Component target = match;
+                SwingUtilities.invokeLater(new Runnable() {
+                    @Override
+                    public void run() {
+                        java.awt.Rectangle bounds = target.getBounds();
+                        if (target.getParent() instanceof javax.swing.JComponent) {
+                            ((javax.swing.JComponent) target.getParent()).scrollRectToVisible(bounds);
+                        }
+                        if (target.isFocusable()) {
+                            target.requestFocusInWindow();
+                        }
+                    }
+                });
+                return;
+            }
+        }
+        JOptionPane.showMessageDialog(this, "No se encontro ninguna opcion con: " + answer,
+                "Buscar en Preferencias", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private static Component findMatchingComponent(Component component, String query) {
+        if (component == null) {
+            return null;
+        }
+        String text = null;
+        if (component instanceof javax.swing.AbstractButton) {
+            text = ((javax.swing.AbstractButton) component).getText();
+        } else if (component instanceof javax.swing.JLabel) {
+            text = ((javax.swing.JLabel) component).getText();
+        } else if (component instanceof javax.swing.JComboBox) {
+            text = String.valueOf(((javax.swing.JComboBox<?>) component).getSelectedItem());
+        }
+        if (text != null && text.toLowerCase(java.util.Locale.ENGLISH).contains(query)) {
+            return component;
+        }
+        if (component instanceof javax.swing.JComponent) {
+            String tip = ((javax.swing.JComponent) component).getToolTipText();
+            if (tip != null && tip.toLowerCase(java.util.Locale.ENGLISH).contains(query)) {
+                return component;
+            }
+        }
+        if (component instanceof java.awt.Container) {
+            for (Component child : ((java.awt.Container) component).getComponents()) {
+                Component found = findMatchingComponent(child, query);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     private void createSizeSetting(Integer position, String key, Integer defaultValue, boolean useExample, String name, String hint) {

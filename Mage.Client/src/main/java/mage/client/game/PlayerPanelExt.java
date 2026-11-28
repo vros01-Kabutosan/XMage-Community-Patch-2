@@ -133,9 +133,10 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         this.setFont(this.defaultFont.deriveFont(sizeMod(this.defaultFont.getSize2D())));
         this.fontValuesZero = this.getFont().deriveFont(Font.PLAIN);
         this.fontValuesNonZero = this.getFont().deriveFont(Font.BOLD);
-        this.GREEN_BORDER = new LineBorder(Color.green, sizeMod(3));
-        this.RED_BORDER = new LineBorder(Color.red, sizeMod(2));
-        this.YELLOW_BORDER = new LineBorder(Color.yellow, sizeMod(3));
+        mage.client.themes.ThemePalette palette = mage.client.themes.ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        this.GREEN_BORDER = new LineBorder(palette.success, sizeMod(3));
+        this.RED_BORDER = new LineBorder(palette.danger, sizeMod(2));
+        this.YELLOW_BORDER = new LineBorder(palette.warning, sizeMod(3));
         this.EMPTY_BORDER = BorderFactory.createEmptyBorder(0, 0, 0, 0);
 
         setPreferredSize(new Dimension(sizeMod(PANEL_WIDTH), sizeMod(PANEL_HEIGHT)));
@@ -776,8 +777,8 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         panelBackground.setVisible(true);
 
         if (DebugUtil.GUI_GAME_DRAW_PLAYER_PANEL_BORDER) {
-            setBorder(BorderFactory.createLineBorder(Color.green));
-            panelBackground.setBorder(BorderFactory.createLineBorder(Color.yellow));
+            setBorder(BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(PreferencesDialog.getCurrentTheme()).success));
+            panelBackground.setBorder(BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(PreferencesDialog.getCurrentTheme()).warning));
         }
 
         // avatar in normal mode (image)
@@ -928,7 +929,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         matchScoreLabel.setForeground(Color.WHITE);
         matchScoreLabel.setBackground(new Color(28, 32, 40, 245));
         matchScoreLabel.setOpaque(true);
-        matchScoreLabel.setBorder(BorderFactory.createLineBorder(new Color(150, 160, 175)));
+        matchScoreLabel.setBorder(BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(PreferencesDialog.getCurrentTheme()).borderSubtle));
         matchScoreLabel.setToolTipText("Marcador del match");
         matchScoreLabel.setVisible(false);
         matchScoreLabel.setBounds(sizeMod(47), 0, sizeMod(30), sizeMod(21));

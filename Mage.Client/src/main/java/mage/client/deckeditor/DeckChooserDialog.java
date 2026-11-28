@@ -1020,8 +1020,9 @@ final class DeckChooserDialog {
 
     private JLabel section(String caption) {
         JLabel label = label(caption, Font.BOLD, 10f, muted);
-        label.setBorder(BorderFactory.createEmptyBorder(0, px(10), px(8), 0));
-        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+        label.setBorder(BorderFactory.createEmptyBorder(0, 0, px(8), 0));
+        label.setAlignmentX(Component.CENTER_ALIGNMENT);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
         return label;
     }
 
@@ -1392,8 +1393,8 @@ final class DeckChooserDialog {
             super(shortLabel(chooser.getFileFilter()));
             setFont(font(Font.PLAIN, 11.5f));
             setForeground(text);
-            setHorizontalAlignment(SwingConstants.LEFT);
-            setBorder(BorderFactory.createEmptyBorder(px(5), px(12), px(5), px(26)));
+            setHorizontalAlignment(SwingConstants.CENTER);
+            setBorder(BorderFactory.createEmptyBorder(px(5), px(26), px(5), px(26)));
             setContentAreaFilled(false);
             setFocusPainted(false);
             setOpaque(false);
@@ -1498,14 +1499,14 @@ final class DeckChooserDialog {
             this.folder = folder;
             setFont(font(Font.PLAIN, 12.5f));
             setForeground(DeckChooserDialog.this.text);
-            setBorder(BorderFactory.createEmptyBorder(px(8), px(12), px(8), px(8)));
+            setBorder(BorderFactory.createEmptyBorder(px(8), px(12), px(8), px(12)));
             setContentAreaFilled(false);
             setFocusPainted(false);
             setOpaque(false);
-            setHorizontalAlignment(SwingConstants.LEFT);
+            setHorizontalAlignment(SwingConstants.CENTER);
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             setToolTipText(tooltip);
-            setAlignmentX(Component.LEFT_ALIGNMENT);
+            setAlignmentX(Component.CENTER_ALIGNMENT);
             setMaximumSize(new Dimension(Integer.MAX_VALUE, px(34)));
             setPreferredSize(new Dimension(px(194), px(32)));
         }
@@ -1526,10 +1527,6 @@ final class DeckChooserDialog {
             if (active || getModel().isRollover()) {
                 g2.setColor(active ? accentSoft : hover);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), px(8), px(8));
-            }
-            if (active) {
-                g2.setColor(accent);
-                g2.fillRoundRect(0, px(7), px(3), getHeight() - px(14), px(3), px(3));
             }
             g2.dispose();
             super.paintComponent(g);

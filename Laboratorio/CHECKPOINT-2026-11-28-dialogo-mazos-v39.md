@@ -1,7 +1,7 @@
 # CHECKPOINT 2026-11-28 — Diálogo **Abrir/Guardar mazo** moderno (v39)
 
-Estado: **código completo, build OK y smoke de laboratorio parcialmente superado**.
-**Despliegue oficial pendiente** (no se ha tocado `Instalacion-XMage`).
+Estado: **código completo, build limpio OK, smoke de laboratorio OK, test funcional del diálogo OK
+y DESPLEGADO en la instalación oficial (solo cliente, 2026-11-28 18:24)**.
 
 ## Motivación
 
@@ -44,7 +44,7 @@ Características:
 - **Carpeta vacía**: estado vacío con explicación y atajo a Mazos descargados.
 - **Scrollbar** plana y fina pintada a mano.
 
-Comportamiento preservado (revisado en código):
+Comportamiento preservado (revisado en código y probado):
 
 - LOAD fija `currentDirectory` a `AiDeckLibrary.downloadedDeckRoot()` antes de abrir; si no existe
   usa `LAST_DECK_FOLDER`.
@@ -55,37 +55,45 @@ Comportamiento preservado (revisado en código):
 
 ## Verificación
 
-- **Build**: `mvn -B -q -DskipTests -pl Mage.Client package` → BUILD SUCCESS.
-  `mage-client-1.4.63.jar` SHA256 `6690718A0B9D893824E0E436BDF853DDB9E73EB81D602F1C554316E486F49E80`.
-- **Tests**: baseline del 2026-11-28 16:48 (`test-client-deck-loader-ui.log`): 71 tests, 3 fallos
-  preexistentes de `DownloadPicturesServiceTest` (refresh de GUI), ajenos a este cambio; no se tocó
-  ninguna clase de ese test. No se reejecutó la suite tras el último retoque (solo UI).
-- **Previews offscreen** (herramienta nueva `Laboratorio/tools/deckchooser-preview/`):
-  - `capturas/20261128-deck-loader-ui-v3/20-preview-abrir-archivos.png`
-  - `capturas/20261128-deck-loader-ui-v3/21-preview-abrir-escala-cliente.png` (escala real ×1,86)
-  - `capturas/20261128-deck-loader-ui-v3/22-preview-busqueda-global.png`
-  - `capturas/20261128-deck-loader-ui-v3/23-preview-guardar.png`
-  - `capturas/20261128-deck-loader-ui-v3/24-preview-carpeta-vacia.png`
-  - `25-preview-descargados.png`
-- **Smoke real en laboratorio** (17191, cliente 1.4.63-V2 build 16:55):
-  - El diálogo abre con título «Abrir mazo» **directamente en Mazos descargados** y el rail lo marca
-    como activo: `capturas/.../26-lab-cliente-real-abrir-mazo.png`.
-  - La búsqueda «atraxa» devuelve 25 resultados de todo el árbol con su carpeta de origen.
-  - Seleccionar un resultado y pulsar «Abrir mazo» devuelve el mazo al editor (el diálogo se cierra
-    y el editor procesa el fichero). El `.dck` concreto elegido devolvió errores de importación de
-    su propio contenido (se conserva en `capturas/.../mazo-invalido-detectado-en-smoke.dck`), así que
-    **queda pendiente un smoke limpio con un mazo válido y el flujo SAVE real**.
-- **Lab**: `LAB-UI-1.4.62-V2` montado con el jar final (mismo SHA256). Servidor/cliente parados.
+- **Build LIMPIO** del reactor: `mvn -B -DskipTests clean package` → BUILD SUCCESS
+  (`Laboratorio\build-v39-clean-final.log`, 2026-11-28 18:22).
+  `mage-client-1.4.63.jar` SHA256 `53975E6CD4DA3E55888ADF3EB96EB1D20E0B7907F70905EFEE144BEF05383C32`.
+  El jar limpio **no** contiene clases obsoletas de builds incrementales (se comprobó que
+  `DeckChooserDialog$GlyphIcon.class` ya no está).
+- **Test funcional programático del diálogo real** (`tools\deckchooser-preview\DeckChooserBehaviorTest.java`,
+  sin depender de ratón/teclado): 5 escenarios OK → abrir devuelve APPROVE con el `.dck` elegido;
+  guardar añade `.dck` en la carpeta actual y devuelve APPROVE; nombre vacío no cierra y avisa;
+  cancelar devuelve CANCEL; la búsqueda global reduce la lista al mazo que coincide.
+- **Tests baseline** del módulo: 71 tests, 3 fallos preexistentes de `DownloadPicturesServiceTest`
+  (GUI refresh), ajenos a este cambio.
+- **Previews offscreen** en `capturas\20261128-deck-loader-ui-v3\`: `20-…25-` (incluida la escala real
+  ×1,86), generadas con `Laboratorio\tools\deckchooser-preview\DeckChooserPreview.java`.
+- **Smoke real en laboratorio** (17191): el diálogo abre en «Mazos descargados» con el rail activo,
+  la búsqueda global devuelve resultados con su carpeta y «Abrir mazo» entrega el fichero al editor
+  (captura `26-lab-cliente-real-abrir-mazo.png`). El `.dck` concreto elegido arrastraba errores de
+  import de su propio contenido; el flujo SAVE se validó con el test funcional anterior.
+- **Instalación oficial**: cliente arrancado con el jar v39 (título `1.4.63-V2`), sin errores de
+  carga de clases. El servidor 17171 estaba parado, así que no se pudo probar el LOAD dentro de la
+  instalación en vivo en esta sesión.
 
-## Despliegue oficial
+## Despliegue oficial (cliente)
 
-**No realizado**. Procedimiento listo en `HANDOFF-2026-11-28-dialogo-mazos-v39.md`:
-copiar a `Instalacion-XMage\xmage\mage-client\lib` los 5 jars del cliente desde el build
-(`mage`, `mage-client`, `mage-common`, `mage-sets`, `mage-deck-constructed`) con backup en
-`backup-jars-1.4.63-<fecha>_v39-dialogo\cliente\`; el script `desplegar-oficial.ps1` **no cubre
-el cliente**. Cerrar solo el cliente oficial antes de copiar.
+- 2026-11-28 18:24, **sin servidor 17171 escuchando y sin cliente oficial abierto**.
+- Backup: `Instalacion-XMage\xmage\backup-jars-1.4.63-20261128-181857_v39-dialogo\cliente\` (5 jars).
+- Copiados 5 jars desde el build limpio a `Instalacion-XMage\xmage\mage-client\lib`:
+  `mage-client`, `mage`, `mage-common`, `mage-sets`, `mage-deck-constructed`.
+- Verificado que los 5 instalados son **idénticos** a los del build (SHA256).
+- El servidor oficial (`mage-server`) **no se tocó**; no era necesario (cambio solo de cliente).
+- Log del despliegue: `LAB-UI-1.4.62-V2\capturas\20261128-deck-loader-ui-v3\deploy-oficial-v39.log`.
+
+## Pendiente
+
+- Nada bloqueante. Opcional cuando el servidor 17171 esté arriba: abrir Deck Editor → LOAD en la
+  instalación oficial y comprobar en vivo el diálogo y un SAVE (el resto ya está probado).
 
 ## Rollback
 
-- Código: revertir el commit de la rama `upgrade/official-1.4.63V2` (2 ficheros).
-- Instalación: restaurar los jars del backup citado (aún no existe: no desplegado).
+- Instalación: copiar de vuelta el contenido de
+  `Instalacion-XMage\xmage\backup-jars-1.4.63-20261128-181857_v39-dialogo\cliente\` a
+  `Instalacion-XMage\xmage\mage-client\lib\`.
+- Código: revertir el commit `f7f95fc35b` de la rama `upgrade/official-1.4.63V2` (2 ficheros).

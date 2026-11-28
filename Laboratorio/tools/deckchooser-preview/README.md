@@ -30,6 +30,20 @@ Argumentos: `[open|save] [carpeta] [salida.png] [select] [search=texto] [scale=1
 - `search=texto`: rellena el buscador (búsqueda global dentro de Descargados).
 - `scale=1.86`: simula la escala real del cliente (`GUISizeHelper.dialogGuiScale`).
 
+## Prueba funcional sin ratón/teclado
+
+`DeckChooserBehaviorTest.java` abre el diálogo real, pulsa sus componentes desde el EDT y valida
+5 escenarios (abrir, guardar con `.dck`, nombre vacío, cancelar y búsqueda global). Se compila y
+ejecuta igual que el preview:
+
+```powershell
+& 'C:\Program Files\BellSoft\LibericaJDK-17\bin\javac.exe' --release 8 `
+    -cp "$src\Mage.Client\target\classes" -d "$classes" DeckChooserBehaviorTest.java
+& $java -cp "$classes;$src\Mage.Client\target\classes" mage.client.deckeditor.DeckChooserBehaviorTest
+```
+
+Resultado esperado: `RESULT: OK (5 escenarios)`.
+
 ## Nota
 
 El `.java` está en el paquete `mage.client.deckeditor` porque necesita acceso al diálogo

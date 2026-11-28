@@ -429,7 +429,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         setTextForLabel("ticket", ticketLabel, ticket, ticketCounters, false, defaultTextColor);
         // v40: los contadores a cero no se muestran (declutter); reaparecen al activarse.
         setCounterRowVisible(poison, poisonLabel, poisonCounters);
-        setCounterRowVisible(energy, energyLabel, energyCounters);
+        setCounterRowVisible(energy, energyLabel, Math.max(1, energyCounters)); // energia siempre visible
         setCounterRowVisible(experience, experienceLabel, experienceCounters);
         setCounterRowVisible(rad, radLabel, radCounters);
         setCounterRowVisible(ticket, ticketLabel, ticketCounters);
@@ -888,7 +888,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         ticketLabel.setHorizontalAlignment(SwingConstants.CENTER);
         // v40: arrancan ocultos; update() los muestra solo si tienen valor.
         setCounterRowVisible(poison, poisonLabel, 0);
-        setCounterRowVisible(energy, energyLabel, 0);
+        setCounterRowVisible(energy, energyLabel, 1); // energia siempre visible
         setCounterRowVisible(experience, experienceLabel, 0);
         setCounterRowVisible(rad, radLabel, 0);
         setCounterRowVisible(ticket, ticketLabel, 0);

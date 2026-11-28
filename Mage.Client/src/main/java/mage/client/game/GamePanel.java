@@ -340,6 +340,7 @@ extends JPanel {
     private JPanel phaseBarHost;
     private boolean phaseBarClassic;
     private HotkeysOverlay hotkeysOverlay;
+    private boolean chatColumnAutoCollapsed = false;
     private static final String PREF_PHASE_BAR_CLASSIC = "gamePhaseBarClassic";
     private JLabel txtHoldPriority;
     private boolean imagePanelState;
@@ -514,6 +515,7 @@ extends JPanel {
                     GamePanel.this.xcpRefreshBattlefields();
                     GamePanel.this.xcpRevalidateAncestors();
                     GamePanel.this.updatePhaseSummaryBounds();
+                    GamePanel.this.collapseChatColumnOnce();
                     GamePanel.this.repaint();
                 });
                 SwingUtilities.invokeLater(() -> SwingUtilities.invokeLater(() -> {
@@ -1033,6 +1035,7 @@ extends JPanel {
     private void restoreSplittersByQueue(Map<String, MageSplitter> splittersQueue) {
         if (splittersQueue.isEmpty()) {
             this.isSplittersFullyRestored = true;
+            this.collapseChatColumnOnce();
             return;
         }
         String currentKey = (String)splittersQueue.keySet().stream().findFirst().get();
@@ -2305,6 +2308,39 @@ extends JPanel {
         this.phaseBarHost.repaint();
     }
 
+    /** v40: al empezar cada partida, la columna de chat/log arranca minimizada. */
+    private void collapseChatColumnOnce() {
+        if (this.chatColumnAutoCollapsed) {
+            return;
+        }
+        forceCollapseChatColumn();
+    }
+
+    private void forceCollapseChatColumn() {
+        final JSplitPane split = this.splitBattlefieldAndChats;
+        if (split == null || split.getWidth() <= 0) {
+            return;
+        }
+        this.chatColumnAutoCollapsed = true;
+        if (split.getRightComponent() != null) {
+            split.getRightComponent().setMinimumSize(new Dimension(0, 0));
+        }
+        if (split.getLeftComponent() != null) {
+            split.getLeftComponent().setMinimumSize(new Dimension(0, 0));
+        }
+        split.setDividerLocation(1.0);
+        // La restauracion diferida de splitters puede reaplicar la proporcion guardada
+        // despues de este punto: insistimos unas pocas veces al arrancar la partida.
+        for (final int delay : new int[]{250, 700, 1400}) {
+            javax.swing.Timer t = new javax.swing.Timer(delay, evt -> {
+                ((javax.swing.Timer) evt.getSource()).stop();
+                split.setDividerLocation(1.0);
+            });
+            t.setRepeats(false);
+            t.start();
+        }
+    }
+
     /** v40: overlay de atajos (F1), reutilizado durante la partida. */
     private void showHotkeysOverlay() {
         if (this.hotkeysOverlay == null) {
@@ -2346,6 +2382,14 @@ extends JPanel {
 
     public void onActivated() {
         SwingUtilities.invokeLater(this::restoreSplitters);
+        // v40: reintento diferido para garantizar que el chat/log arranca minimizado
+        // (el splitter aun no tiene ancho cuando termina la restauracion).
+        javax.swing.Timer collapseTimer = new javax.swing.Timer(900, evt -> {
+            ((javax.swing.Timer) evt.getSource()).stop();
+            this.forceCollapseChatColumn();
+        });
+        collapseTimer.setRepeats(false);
+        collapseTimer.start();
         for (CardInfoWindowDialog cardInfoWindowDialog : this.exiles.values()) {
             cardInfoWindowDialog.show();
         }

@@ -94,13 +94,15 @@ public class ChatPanelBasic extends javax.swing.JPanel {
     }
 
     protected boolean startMessageDone = false;
+    private boolean darkLog = false;
 
     public ChatPanelBasic() {
         initComponents();
         txtConversation.enableHyperlinksAndCardPopups();
-        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
-        Color surface = ThemePalette.alpha(palette.surface, 235);
+        ThemePalette palette = this.darkLog ? ThemePalette.dark() : ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        Color surface = palette.surface; // v40: fondo opaco para que el log se lea sobre el arte
         setBackground(surface);
+        setOpaque(true);
         changeGUISize(GUISizeHelper.chatFont);
         if (jScrollPaneTxt != null) {
             jScrollPaneTxt.setBackground(surface);
@@ -220,7 +222,7 @@ public class ChatPanelBasic extends javax.swing.JPanel {
      * @param color       Preferred color. Not used.
      */
     public void receiveMessage(String username, String message, Date time, String turnInfo, MessageType messageType, MessageColor color) {
-        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        ThemePalette palette = this.darkLog ? ThemePalette.dark() : ThemePalette.of(PreferencesDialog.getCurrentTheme());
         String timestampColor = htmlColor(palette.textMuted);
         String statusColor = htmlColor(palette.warning);
         String userInfoColor = htmlColor(palette.info);
@@ -357,6 +359,21 @@ public class ChatPanelBasic extends javax.swing.JPanel {
 
     public void useExtendedView(VIEW_MODE extendedViewMode) {
         this.extendedViewMode = extendedViewMode;
+        if (extendedViewMode == VIEW_MODE.GAME) {
+            // v40: el log de partida usa una superficie oscura opaca para que el
+            // texto se lea sobre el arte del campo.
+            this.darkLog = true;
+            ThemePalette palette = ThemePalette.dark();
+            setBackground(palette.surface);
+            setOpaque(true);
+            this.txtConversation.setExtBackgroundColor(palette.surface);
+            this.txtConversation.setSelectionColor(palette.accentSoft);
+            this.jScrollPaneTxt.setBackground(palette.surface);
+            this.jScrollPaneTxt.setOpaque(true);
+            this.jScrollPaneTxt.getViewport().setBackground(palette.surface);
+            this.jScrollPaneTxt.getViewport().setOpaque(true);
+            return;
+        }
         int alpha = 255;
         switch (chatType) {
             case GAME:

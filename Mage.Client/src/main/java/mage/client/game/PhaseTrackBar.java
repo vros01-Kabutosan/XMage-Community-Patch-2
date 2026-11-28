@@ -70,6 +70,9 @@ public class PhaseTrackBar extends JComponent {
     private Set<Integer> skipTargets = Collections.emptySet();
     private int hoverIndex = -1;
     private boolean compact;
+    private final int[] phaseLeft = new int[PHASES.length];
+    private final int[] phaseRight = new int[PHASES.length];
+    private boolean phaseLayoutReady = false;
 
     public PhaseTrackBar(Listener listener) {
         this(listener, null);
@@ -315,17 +318,55 @@ public class PhaseTrackBar extends JComponent {
         return ThemePalette.of(PreferencesDialog.getCurrentTheme());
     }
 
+    private void layoutPhaseCells(Graphics2D g, int w) {
+        int pad = Math.max(4, Math.round(8f * scale()));
+        Font font = nameFont(true);
+        FontMetrics fm = g.getFontMetrics(font);
+        int pillPad = Math.round(9f * scale());
+        int gap = Math.max(8, Math.round(14f * scale()));
+        int sum = 0;
+        int[] labelWidths = new int[PHASES.length];
+        for (int i = 0; i < PHASES.length; i++) {
+            labelWidths[i] = fm.stringWidth(LABELS_ES[i]);
+            sum += labelWidths[i] + 2 * pillPad;
+        }
+        int total = sum + gap * (PHASES.length - 1);
+        if (total <= w - 2 * pad) {
+            int x = (w - total) / 2;
+            for (int i = 0; i < PHASES.length; i++) {
+                phaseLeft[i] = x;
+                phaseRight[i] = x + labelWidths[i] + 2 * pillPad;
+                x = phaseRight[i] + gap;
+            }
+        } else {
+            int cellWidth = Math.max(1, (w - 2 * pad) / PHASES.length);
+            for (int i = 0; i < PHASES.length; i++) {
+                phaseLeft[i] = pad + i * cellWidth;
+                phaseRight[i] = phaseLeft[i] + cellWidth;
+            }
+        }
+        phaseLayoutReady = true;
+    }
+
     private int indexAt(int x) {
         int width = getWidth();
         if (width <= 0 || getHeight() <= 0) {
             return -1;
         }
-        int padX = Math.max(4, Math.round(8f * scale()));
-        int cellWidth = Math.max(1, (width - 2 * padX) / PHASES.length);
-        if (x < padX || x >= padX + cellWidth * PHASES.length) {
-            return -1;
+        if (!phaseLayoutReady) {
+            int padX = Math.max(4, Math.round(8f * scale()));
+            int cellWidth = Math.max(1, (width - 2 * padX) / PHASES.length);
+            if (x < padX || x >= padX + cellWidth * PHASES.length) {
+                return -1;
+            }
+            return Math.min(PHASES.length - 1, (x - padX) / cellWidth);
         }
-        return Math.min(PHASES.length - 1, (x - padX) / cellWidth);
+        for (int i = 0; i < PHASES.length; i++) {
+            if (x >= phaseLeft[i] && x < phaseRight[i]) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Override
@@ -357,26 +398,27 @@ public class PhaseTrackBar extends JComponent {
     }
 
     private void paintFull(Graphics2D g, ThemePalette p, int w, int h) {
-        int padX = Math.max(4, Math.round(8f * scale()));
-        int cellWidth = Math.max(1, (w - 2 * padX) / PHASES.length);
+        layoutPhaseCells(g, w);
         int dotsArea = Math.round(12f * scale());
         int nameCenterY = Math.max(0, (h - dotsArea) / 2);
         int dotY = h - Math.max(6, Math.round(8f * scale()));
 
         // v40: rail de progreso del turno (fases pasadas en acento tenue).
-        int trackStart = padX + cellWidth / 2;
-        int trackEnd = padX + (PHASES.length - 1) * cellWidth + cellWidth / 2;
+        int trackStart = (phaseLeft[0] + phaseRight[0]) / 2;
+        int trackEnd = (phaseLeft[PHASES.length - 1] + phaseRight[PHASES.length - 1]) / 2;
         g.setStroke(new BasicStroke(Math.max(1f, 2f * scale()), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.setColor(p.borderSubtle);
         g.drawLine(trackStart, dotY, trackEnd, dotY);
-        int activeCenter = padX + activeIndex * cellWidth + cellWidth / 2;
+        int activeCenter = (phaseLeft[activeIndex] + phaseRight[activeIndex]) / 2;
         g.setColor(ThemePalette.alpha(p.accent, activeIndex == 0 ? 40 : 110));
         g.drawLine(trackStart, dotY, activeCenter, dotY);
         g.setStroke(new BasicStroke(1f));
 
         for (int i = 0; i < PHASES.length; i++) {
-            int cellX = padX + i * cellWidth;
-            int cx = cellX + cellWidth / 2;
+            int cellLeft = phaseLeft[i];
+            int cellRight = phaseRight[i];
+            int cellWidth = cellRight - cellLeft;
+            int cx = cellLeft + cellWidth / 2;
             boolean active = i == activeIndex;
             boolean skip = skipTargets.contains(i);
             boolean passed = i < activeIndex;
@@ -384,7 +426,7 @@ public class PhaseTrackBar extends JComponent {
             if (i == hoverIndex && !active) {
                 int hoverArc = Math.max(6, Math.round(10f * scale()));
                 g.setColor(ThemePalette.alpha(p.text, 12));
-                g.fillRoundRect(cellX + 2, Math.max(2, nameCenterY - Math.round(16f * scale())),
+                g.fillRoundRect(cellLeft + 2, Math.max(2, nameCenterY - Math.round(16f * scale())),
                         cellWidth - 4, Math.round(32f * scale()), hoverArc, hoverArc);
             }
 
@@ -477,7 +519,6 @@ public class PhaseTrackBar extends JComponent {
             }
         }
     }
-
     private void paintCompact(Graphics2D g, ThemePalette p, int w, int h) {
         int padX = Math.max(8, Math.round(12f * scale()));
         Font font = nameFont(true);

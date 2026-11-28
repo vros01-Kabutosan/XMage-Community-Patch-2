@@ -717,8 +717,8 @@ CardEventProducer {
         this.selectByButton.setToolTipText("Seleccionar cartas por tipo (Criaturas, Instant\u00e1neos, etc.)");
         this.analyseButton = new JButton("Stats / Man\u00e1");
         this.analyseButton.setToolTipText("Estad\u00edsticas del mazo: distribuci\u00f3n de colores, costes y fuentes de man\u00e1");
-        this.blingButton = new JButton("Bling");
-        this.oldVersionButton = new JButton("Oldest");
+        this.blingButton = new JButton("Brillo");
+        this.oldVersionButton = new JButton("Mas antigua");
         this.oldVersionButton.setToolTipText("Cambiar cartas a su versi\u00f3n m\u00e1s antigua no promocional");
         this.quickLandsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 0));
         this.quickLandsPanel.setOpaque(false);
@@ -728,6 +728,7 @@ CardEventProducer {
         this.mouseDoubleClickMode.setToolTipText("<html>Mouse modes for double clicks:<br> * &lt;Double Click&gt;: <b>DELETE</b> card from mainboard/sideboard (it works as <b>MOVE</b> in games);<br> * &lt;ALT + Double Click&gt;: <b>MOVE</b> card between mainboard/sideboard (default for games);<br> * Deck editor: use &lt;ALT + Double Click&gt; on cards list to add card to the sideboard instead mainboard.");
         this.updateMouseDoubleClicksInfo(false);
         this.deckNameAndCountLabel = new JLabel();
+        this.deckNameAndCountLabel.setForeground(PreferencesDialog.getCurrentTheme().getTextColor());
         this.landCountLabel = new JLabel("", new ImageIcon(this.getClass().getResource("/buttons/type_land.png")), 2);
         this.landCountLabel.setToolTipText("Number of lands in deck");
         this.creatureCountLabel = new JLabel("", new ImageIcon(this.getClass().getResource("/buttons/type_creatures.png")), 2);
@@ -2820,8 +2821,8 @@ CardEventProducer {
     }
 
     public static enum Role {
-        MAINDECK("Main deck"),
-        SIDEBOARD("Sideboard/commander");
+        MAINDECK("Mazo principal"),
+        SIDEBOARD("Banquillo");
 
         private final String name;
 

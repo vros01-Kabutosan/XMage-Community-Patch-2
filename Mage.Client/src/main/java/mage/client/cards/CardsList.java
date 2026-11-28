@@ -125,19 +125,17 @@
          mainModel = new TableModel();
          mainModel.addListeners(mainTable);
 
-         mainTable.setModel(mainModel);
-         mainTable.setForeground(Color.white);
-         DefaultTableCellRenderer myRenderer = (DefaultTableCellRenderer) mainTable.getDefaultRenderer(String.class);
-         myRenderer.setBackground(new Color(0, 0, 0, 100));
-         mainTable.getColumnModel().getColumn(0).setMaxWidth(25);
-         mainTable.getColumnModel().getColumn(0).setPreferredWidth(25);
-         mainTable.getColumnModel().getColumn(1).setPreferredWidth(110);
-         mainTable.getColumnModel().getColumn(2).setPreferredWidth(90);
-         mainTable.getColumnModel().getColumn(3).setPreferredWidth(50);
-         mainTable.getColumnModel().getColumn(4).setPreferredWidth(170);
-         mainTable.getColumnModel().getColumn(5).setPreferredWidth(30);
-         mainTable.getColumnModel().getColumn(6).setPreferredWidth(15);
-         mainTable.getColumnModel().getColumn(7).setPreferredWidth(15);
+        mainTable.setModel(mainModel);
+        mainTable.setForeground(PreferencesDialog.getCurrentTheme().getTextColor());
+        mainTable.setShowVerticalLines(false);
+        mainTable.setIntercellSpacing(new java.awt.Dimension(0, 1));
+        DefaultTableCellRenderer myRenderer = (DefaultTableCellRenderer) mainTable.getDefaultRenderer(String.class);
+        myRenderer.setBackground(PreferencesDialog.getCurrentTheme().getNimbusLightBackground());
+        mainTable.getColumnModel().getColumn(0).setMaxWidth(25);
+        int[] listWidths = {25, 220, 150, 70, 300, 60, 60, 60, 60};
+        for (int ci = 1; ci < mainTable.getColumnModel().getColumnCount() && ci < listWidths.length; ci++) {
+            mainTable.getColumnModel().getColumn(ci).setPreferredWidth(listWidths[ci]);
+        }
 
          // new mana render (svg support)
          mainTable.getColumnModel().getColumn(mainModel.COLUMN_INDEX_COST).setCellRenderer(new ManaSymbolsCellRenderer());
@@ -550,7 +548,7 @@
          lblCreatureCount.setRequestFocusEnabled(false);
          lblCreatureCount.setVerifyInputWhenFocusTarget(false);
 
-         chkPiles.setText("Piles");
+         chkPiles.setText("Pilas");
          chkPiles.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
          chkPiles.setMargin(new java.awt.Insets(3, 2, 2, 2));
          chkPiles.addActionListener(evt -> chkPilesActionPerformed(evt));

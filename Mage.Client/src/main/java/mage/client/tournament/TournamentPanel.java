@@ -332,7 +332,7 @@ public class TournamentPanel extends javax.swing.JPanel {
 
         txtName.setEditable(false);
         txtName.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        txtName.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtName.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         txtName.setFocusable(false);
         txtName.setMaximumSize(new java.awt.Dimension(50, 22));
         txtName.setOpaque(false);
@@ -341,28 +341,28 @@ public class TournamentPanel extends javax.swing.JPanel {
 
         txtType.setEditable(false);
         txtType.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        txtType.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtType.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         txtType.setFocusable(false);
         txtType.setOpaque(false);
         txtType.setRequestFocusEnabled(false);
 
         txtStartTime.setEditable(false);
         txtStartTime.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtStartTime.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtStartTime.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         txtStartTime.setFocusable(false);
         txtStartTime.setOpaque(false);
         txtStartTime.setRequestFocusEnabled(false);
 
         txtEndTime.setEditable(false);
         txtEndTime.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtEndTime.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtEndTime.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         txtEndTime.setFocusable(false);
         txtEndTime.setOpaque(false);
         txtEndTime.setRequestFocusEnabled(false);
 
         txtTournamentState.setEditable(false);
         txtTournamentState.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTournamentState.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtTournamentState.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         txtTournamentState.setFocusable(false);
         txtTournamentState.setOpaque(false);
         txtTournamentState.setRequestFocusEnabled(false);

@@ -43,6 +43,8 @@ import mage.client.deck.generator.DeckGenerator;
 import mage.client.deck.generator.DeckGenerator.DeckGeneratorException;
 import mage.client.dialog.AddLandDialog;
 import mage.client.dialog.PreferencesDialog;
+import mage.client.themes.ThemePalette;
+import mage.client.util.GUISizeHelper;
 import mage.client.plugins.impl.Plugins;
 import mage.client.util.AiDeckLibrary;
 import mage.client.util.Event;
@@ -1093,7 +1095,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
 
         panelDeckName.setOpaque(false);
 
-        lblDeckName.setForeground(new java.awt.Color(255, 255, 255));
+        lblDeckName.setForeground(ThemePalette.of(PreferencesDialog.getCurrentTheme()).text);
         lblDeckName.setLabelFor(txtDeckName);
         lblDeckName.setText("Deck Name:");
 
@@ -1260,7 +1262,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
             }
         });
 
-        btnSubmitTimer.setFont(new java.awt.Font("Tahoma", 0, 9)); // NOI18N
+        btnSubmitTimer.setFont(GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD, Math.max(10f, 11f * GUISizeHelper.dialogGuiScale))); // v40: fuente escalable
         btnSubmitTimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/state_finished.png"))); // NOI18N
         btnSubmitTimer.setText("<html>Submit<br>in 1 min");
         btnSubmitTimer.setIconTextGap(2);

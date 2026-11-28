@@ -726,7 +726,7 @@
 
         editTimeRemaining.setEditable(false);
         editTimeRemaining.setFont(GUISizeHelper.dialogFont.deriveFont(Math.max(24f, GUISizeHelper.dialogFont.getSize2D() * 2.2f))); // v34: scalable big timer instead of fixed Tahoma 36
-        editTimeRemaining.setForeground(java.awt.Color.red);
+        editTimeRemaining.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).warning);
         editTimeRemaining.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         editTimeRemaining.setText("WAITING");
         editTimeRemaining.setBorder(null);
@@ -901,9 +901,9 @@
         labelPlayer08.setVerifyInputWhenFocusTarget(false);
         panelPlayersLeft.add(labelPlayer08);
 
-        labelTableImage.setBackground(new java.awt.Color(51, 102, 255));
+        labelTableImage.setBackground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).surfaceElevated);
         labelTableImage.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        labelTableImage.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        labelTableImage.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         labelTableImage.setFocusable(false);
         labelTableImage.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         labelTableImage.setOpaque(true);

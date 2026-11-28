@@ -33,6 +33,7 @@
 - Build: `mvn -B -q -DskipTests -pl Mage.Client package` → **BUILD SUCCESS** (log `LAB-UI-1.4.62-V2/build-ui-v40-package4.log`).
 - Jar cliente (primer corte): `3B5C8830…85151`.
 - **F1-b (segundo corte)**: `HandPanel.fitToArea()` auto-ajusta las cartas al espacio real (ancho y alto; sin recorte ni scroll horizontal) y `PlayerPanelExt` oculta los contadores de veneno/energía/experiencia/rad/ticket cuando están a 0. Jar SHA256 `D52CBFF7…EC87F`.
+- **F1-c/e (tercer corte)**: log de partida con superficie y colores del tema (timestamps atenuados, mensajes claros, estados ámbar, nombres por rol), carta grande con superficie neutra sin bisel, barra superior compacta (acción «...» para Comentarios/Descargar/Acerca de, memoria solo si >80 %, título corto `XMage 1.4.63-V2`). Jar SHA256 `51CF6214…E17ACB2`; capturas `16` y `17`.
 - **Smoke en partida OK**: agente `tools/smoke-agent` (solo laboratorio) abre New Table, crea mesa contra la IA y pulsa Start sin clics globales; partida iniciada y **captura real de la barra v2** en `capturas/20261128-ui-v40/12-partida-barra-v2.png` y `15-partida-espera.png` (mano ya sin recorte).
 - Cliente de laboratorio actualizado (backup del jar anterior en `cliente/lib/mage-client-1.4.63.jar.pre-v40`).
 - Preferencias de laboratorio: `themeSelection=Slate arcano`, `lafSelection=FlatLaf dark` (nodo `XMageLabUIv2/mage/client`).

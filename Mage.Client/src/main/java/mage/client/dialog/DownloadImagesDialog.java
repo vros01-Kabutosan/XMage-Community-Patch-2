@@ -1,6 +1,7 @@
 package mage.client.dialog;
 
 import mage.client.MageFrame;
+import mage.client.util.gui.DialogKit;
 import mage.client.util.gui.FastSearchUtil;
 import mage.client.util.gui.MageDialogState;
 
@@ -25,6 +26,10 @@ public class DownloadImagesDialog extends MageDialog {
 
     public DownloadImagesDialog() {
         initComponents();
+        getContentPane().setBackground(DialogKit.palette().surface);
+        DialogKit.styleButton(buttonOK, DialogKit.Role.PRIMARY);
+        DialogKit.styleButton(buttonCancel, DialogKit.Role.SECONDARY);
+        DialogKit.styleButton(buttonStop, DialogKit.Role.DANGER);
         this.setModal(true);
 
         // fix for panelInfo (it's resets aligmentX after netbeans designer opened)
@@ -247,11 +252,11 @@ public class DownloadImagesDialog extends MageDialog {
         panelGlobal.setLayout(new javax.swing.BoxLayout(panelGlobal, javax.swing.BoxLayout.Y_AXIS));
         panelGlobal.add(fillerGlobal1);
 
-        labelGlobal.setText("Initializing image download...");
+        labelGlobal.setText("Iniciando descarga de imagenes...");
         labelGlobal.setAlignmentX(0.5F);
         panelGlobal.add(labelGlobal);
 
-        buttonStop.setText("Cancel");
+        buttonStop.setText("Detener");
         buttonStop.setAlignmentX(0.5F);
         buttonStop.setPreferredSize(new java.awt.Dimension(65, 30));
         buttonStop.addActionListener(new java.awt.event.ActionListener() {
@@ -271,7 +276,7 @@ public class DownloadImagesDialog extends MageDialog {
         panelInfo.setLayout(new javax.swing.BoxLayout(panelInfo, javax.swing.BoxLayout.Y_AXIS));
         panelInfo.add(fillerInfo1);
 
-        labelInfo.setText("Missing stats: 12345 card images / 789 token images");
+        labelInfo.setText("Faltan: 12345 imagenes de cartas / 789 de fichas");
         labelInfo.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 7, 0, 0));
         panelInfo.add(labelInfo);
         panelInfo.add(fillerInfo2);
@@ -286,7 +291,7 @@ public class DownloadImagesDialog extends MageDialog {
         panelSourceLeft.setMinimumSize(new java.awt.Dimension(430, 30));
         panelSourceLeft.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING));
 
-        labelSource.setText("Images source to download:");
+        labelSource.setText("Origen de las imagenes:");
         panelSourceLeft.add(labelSource);
 
         comboSource.setMaximumRowCount(15);
@@ -303,7 +308,7 @@ public class DownloadImagesDialog extends MageDialog {
         panelSourceCenter.setPreferredSize(new java.awt.Dimension(130, 100));
         panelSourceCenter.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING));
 
-        labelLanguage.setText("Language:");
+        labelLanguage.setText("Idioma:");
         panelSourceCenter.add(labelLanguage);
 
         comboLanguage.setMaximumRowCount(15);
@@ -317,7 +322,7 @@ public class DownloadImagesDialog extends MageDialog {
         panelSourceRight.setPreferredSize(new java.awt.Dimension(150, 35));
         panelSourceRight.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEADING));
 
-        labelDownloadThreads.setText("Download threads:");
+        labelDownloadThreads.setText("Hilos de descarga:");
         panelSourceRight.add(labelDownloadThreads);
 
         comboDownloadThreads.setMaximumRowCount(15);
@@ -337,7 +342,7 @@ public class DownloadImagesDialog extends MageDialog {
         panelModeInner.setMinimumSize(new java.awt.Dimension(430, 43));
         panelModeInner.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        labelMode.setText("Sets to download:");
+        labelMode.setText("Sets a descargar:");
         labelMode.setAlignmentY(0.0F);
         panelModeInner.add(labelMode);
 
@@ -370,7 +375,7 @@ public class DownloadImagesDialog extends MageDialog {
         panelRedownload.setPreferredSize(new java.awt.Dimension(280, 100));
         panelRedownload.setLayout(new java.awt.BorderLayout());
 
-        checkboxRedownload.setText("<html>Re-download all selected images");
+        checkboxRedownload.setText("<html>Volver a descargar las imagenes seleccionadas");
         checkboxRedownload.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
         panelRedownload.add(checkboxRedownload, java.awt.BorderLayout.CENTER);
         panelRedownload.add(filler1, java.awt.BorderLayout.PAGE_END);
@@ -406,12 +411,12 @@ public class DownloadImagesDialog extends MageDialog {
         panelCommands.setAlignmentX(0.0F);
         panelCommands.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.TRAILING));
 
-        buttonOK.setText("Start download");
+        buttonOK.setText("Descargar");
         buttonOK.setPreferredSize(new java.awt.Dimension(120, 30));
         panelCommands.add(buttonOK);
         getRootPane().setDefaultButton(buttonOK);
 
-        buttonCancel.setText("Cancel");
+        buttonCancel.setText("Cancelar");
         buttonCancel.setPreferredSize(new java.awt.Dimension(80, 30));
         panelCommands.add(buttonCancel);
 

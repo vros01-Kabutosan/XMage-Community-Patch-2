@@ -59,9 +59,9 @@ public final class CollectionViewerPanel extends JPanel {
         btnExit.setAlignmentX(Component.LEFT_ALIGNMENT);
         buttonsPanel.add(btnExit);
 
-        JLabel label1 = new JLabel("Choose format:");
+        JLabel label1 = new JLabel("Formato:");
         label1.setAlignmentX(Component.LEFT_ALIGNMENT);
-        label1.setForeground(Color.white);
+        label1.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         buttonsPanel.add(label1);
 
         // SELECT SET
@@ -116,13 +116,13 @@ public final class CollectionViewerPanel extends JPanel {
         });
         setPanel.add(btnSetFastSearch);
 
-        JLabel label2 = new JLabel("Choose size:");
+        JLabel label2 = new JLabel("Tamano:");
         label2.setAlignmentX(Component.LEFT_ALIGNMENT);
-        label2.setForeground(Color.white);
+        label2.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         buttonsPanel.add(label2);
 
         small3x3 = new JRadioButton("3x3");
-        small3x3.setForeground(Color.white);
+        small3x3.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         boolean selected3x3 = MageFrame.getPreferences().get(LAYOYT_CONFIG_KEY, MageBook.LAYOUT_3X3).equals(MageBook.LAYOUT_3X3);
         small3x3.setSelected(selected3x3);
         small3x3.addActionListener(e -> {
@@ -133,7 +133,7 @@ public final class CollectionViewerPanel extends JPanel {
         buttonsPanel.add(small3x3);
 
         big4x4 = new JRadioButton("4x4");
-        big4x4.setForeground(Color.white);
+        big4x4.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         big4x4.setSelected(!selected3x3);
         big4x4.addActionListener(e -> {
             small3x3.setSelected(false);
@@ -142,9 +142,9 @@ public final class CollectionViewerPanel extends JPanel {
         });
         buttonsPanel.add(big4x4);
 
-        JLabel label3 = new JLabel("Switch tabs:");
+        JLabel label3 = new JLabel("Cambiar pestana:");
         label3.setAlignmentX(Component.LEFT_ALIGNMENT);
-        label3.setForeground(Color.white);
+        label3.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         buttonsPanel.add(label3);
 
         JPanel buttonPanel = new JPanel();
@@ -154,28 +154,28 @@ public final class CollectionViewerPanel extends JPanel {
         buttonPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         buttonsPanel.add(buttonPanel);
 
-        JButton prev = new JButton("Prev");
+        JButton prev = new JButton("Anterior");
         prev.addActionListener(e -> mageBook.prev());
         buttonPanel.add(prev);
 
-        JButton next = new JButton("Next");
+        JButton next = new JButton("Siguiente");
         next.addActionListener(e -> mageBook.next());
         buttonPanel.add(next);
 
-        JLabel labelCardTokenSwitch = new JLabel("View:");
+        JLabel labelCardTokenSwitch = new JLabel("Ver:");
         labelCardTokenSwitch.setAlignmentX(Component.LEFT_ALIGNMENT);
-        labelCardTokenSwitch.setForeground(Color.white);
+        labelCardTokenSwitch.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         buttonsPanel.add(labelCardTokenSwitch);
 
-        JRadioButton cards = new JRadioButton("Cards");
+        JRadioButton cards = new JRadioButton("Cartas");
         cards.setSelected(true);
-        cards.setForeground(Color.white);
+        cards.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
         cards.addActionListener(e -> mageBook.cardsOrTokens(true));
         buttonsPanel.add(cards);
 
-        JRadioButton tokens = new JRadioButton("Tokens");
-        tokens.setForeground(Color.white);
-        tokens.setToolTipText("Show tokens, emblems, planes and dungeons for the chosen set");
+        JRadioButton tokens = new JRadioButton("Fichas");
+        tokens.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).text);
+        tokens.setToolTipText("Mostrar fichas, emblemas, planes y mazmorras del set elegido");
         tokens.addActionListener(e -> mageBook.cardsOrTokens(false));
         buttonsPanel.add(tokens);
 
@@ -185,7 +185,7 @@ public final class CollectionViewerPanel extends JPanel {
 
         buttonsPanel.add(Box.createVerticalGlue());
 
-        bigCard.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        bigCard.setBorder(javax.swing.BorderFactory.createLineBorder(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).borderSubtle));
         bigCard.setAlignmentX(Component.LEFT_ALIGNMENT);
         bigCard.setAlignmentY(Component.BOTTOM_ALIGNMENT);
         buttonsPanel.add(bigCard);

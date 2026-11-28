@@ -522,7 +522,7 @@ public class MageBook extends JComponent {
         // result
         setInfo.setText(String.format("%d cards of %d are available", countHave, countHave + countNotHave));
         if (countNotHave > 0) {
-            setInfo.setForeground(new Color(150, 0, 0));
+            setInfo.setForeground(mage.client.themes.ThemePalette.of(mage.client.dialog.PreferencesDialog.getCurrentTheme()).danger);
         } else {
             setInfo.setForeground(jLayeredPane.getForeground());
         }

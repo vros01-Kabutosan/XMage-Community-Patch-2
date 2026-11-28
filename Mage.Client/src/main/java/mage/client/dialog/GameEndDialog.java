@@ -44,7 +44,7 @@ import mage.client.util.GUISizeHelper;
          pnlText.setBackground(palette.surfaceElevated);
          pnlText.setBorder(javax.swing.BorderFactory.createLineBorder(palette.borderSubtle));
          float scale = Math.max(0.8f, GUISizeHelper.dialogGuiScale);
-         java.awt.Font infoFont = GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD, Math.max(13f, 16f * scale));
+         java.awt.Font infoFont = GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD, Math.max(13f, Math.min(20f, 13f * scale)));
          for (javax.swing.JLabel label : new javax.swing.JLabel[]{lblGameInfo, lblMatchInfo, lblAdditionalInfo}) {
              label.setFont(infoFont);
              label.setForeground(palette.text);
@@ -190,22 +190,22 @@ import mage.client.util.GUISizeHelper;
          lblGameInfo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
          lblGameInfo.setText("gameInfo");
          pnlText.add(lblGameInfo);
-         lblGameInfo.setBounds(11, 1, 550, 25);
+         lblGameInfo.setBounds(11, 2, 580, 34);
 
          lblMatchInfo.setFont(new java.awt.Font("Tahoma", 3, 18)); // NOI18N
          lblMatchInfo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
          lblMatchInfo.setText("matchInfo");
          pnlText.add(lblMatchInfo);
-         lblMatchInfo.setBounds(10, 30, 550, 25);
+         lblMatchInfo.setBounds(10, 38, 580, 34);
 
          lblAdditionalInfo.setFont(new java.awt.Font("Tahoma", 3, 18)); // NOI18N
          lblAdditionalInfo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
          lblAdditionalInfo.setText("additionalInfo");
          pnlText.add(lblAdditionalInfo);
-         lblAdditionalInfo.setBounds(10, 60, 550, 25);
+         lblAdditionalInfo.setBounds(10, 74, 580, 34);
 
          tabResult.add(pnlText);
-         pnlText.setBounds(20, 150, 570, 90);
+         pnlText.setBounds(10, 130, 600, 120);
 
          lblResultImage.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
          lblResultImage.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);

@@ -50,13 +50,12 @@ public class HotkeysOverlay extends MageDialog {
         addRow(content, "F1", "Mostrar esta ayuda");
         addRow(content, "F2", "Confirmar / pasar prioridad");
         addRow(content, "F3", "Cancelar todos los saltos");
-        addRow(content, key("controlNextTurn"), "Pasar hasta tu proximo turno");
+        addRow(content, key("controlNextTurn"), "Terminar el turno (pasar al siguiente)");
         addRow(content, key("controlEndStep"), "Pasar hasta el final del turno");
         addRow(content, key("controlMainStep"), "Pasar hasta la proxima fase principal");
         addRow(content, key("controlYourTurn"), "Pasar hasta tu proximo turno");
         addRow(content, key("controlSkipStack"), "Resolver la pila");
         addRow(content, key("controlPriorEnd"), "Saltar hasta el paso previo a tu turno");
-        addRow(content, key("controlCancelSkip"), "Cancelar saltos");
         addRow(content, "F8", "Grabar macro");
         addRow(content, "F12", "Ir al chat");
         addRow(content, "Alt+E", "Agrandar carta");

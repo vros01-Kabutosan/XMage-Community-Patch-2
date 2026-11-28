@@ -133,3 +133,29 @@ Despliegue v39b:
 - Backup: `Instalacion-XMage\xmage\backup-jars-1.4.63-20261128-185039_v39b-dialogo\cliente\` (5 jars).
 - Copiados los 5 jars del build limpio a `mage-client\lib` y verificados **idénticos** al build.
 - Log: `capturas\20261128-deck-loader-ui-v3\deploy-oficial-v39.log`.
+## Ajuste v39c (2026-11-28 19:01, DESPLEGADO): selector centrado con sus letras
+
+Kabutosan pidió que el resaltado gris del selector de ubicaciones (y el selector de filtro) quedara
+centrado con sus letras.
+
+Cambios (commit `49a82f446c`):
+
+- Rail de ubicaciones: ítems centrados horizontalmente, etiquetas de sección centradas y píldora
+  activa simétrica; se retira la barra azul asimétrica de la izquierda (el estado activo se ve por
+  la píldora accent-soft y la negrita).
+- Selector de filtro «Mazos .dck»: texto centrado con el chevron a la derecha.
+- Sin cambios de lógica ni comportamiento.
+
+Verificación:
+
+- Preview offscreen a escala real ×1,86 (`preview-centered.png`).
+- `DeckChooserBehaviorTest`: 5/5 OK.
+- Build limpio (`build-v39c-clean.log`, BUILD SUCCESS); `mage-client` SHA256
+  `3A3893CE026609A39164B04232205E5DFFBB195B26A55D9A8B92CFB590348A15`.
+- Lab montado con ese jar.
+
+Despliegue v39c:
+
+- Backup: `Instalacion-XMage\xmage\backup-jars-1.4.63-20261128-190129_v39c-dialogo\cliente\` (5 jars).
+- 5 jars del build limpio copiados a `mage-client\lib` y verificados idénticos.
+- Servidor 17171 intacto; cliente oficial relanzado y conectado como Kabutosan.

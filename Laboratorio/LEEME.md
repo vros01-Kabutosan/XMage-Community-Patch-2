@@ -242,3 +242,8 @@ en `CHECKPOINT-2026-11-09-fix-token-api.md`):
     - Verificacion: previews offscreen a escala real x1,86, `DeckChooserBehaviorTest` 5/5 OK y build limpio (`mage-client` SHA256 `6ED6D74E...1BD4`).
     - Despliegue oficial (cliente): backup `backup-jars-1.4.63-20261128-185039_v39b-dialogo\cliente`, 5 jars verificados identicos al build, servidor 17171 intacto, cliente oficial relanzado y conectado. Commit de codigo `118b163f48`.
     - Nota: el smoke de clic real en laboratorio de esta iteracion no se pudo completar (ventana del lab minimizada/solapada con el cliente oficial en uso); la integracion real ya estaba validada en v39.
+33. Ajuste v39c: selector centrado con sus letras (2026-11-28, **desplegado**):
+    - Peticion de Kabutosan: el resaltado gris del selector (ubicaciones del rail) y el selector de filtro deben quedar centrados con sus letras.
+    - Rail de UBICACIONES/OTROS SITIOS centrado (texto, etiquetas de seccion y pildora activa simetrica; se retira la barra azul asimetrica de la izquierda) y boton de filtro "Mazos .dck" con el texto centrado y el chevron a la derecha.
+    - Sin cambios de comportamiento ni de logica. Verificado con preview a escala real x1,86, `DeckChooserBehaviorTest` 5/5 OK y build limpio (`mage-client` SHA256 `3A3893CE...8A15`).
+    - Despliegue oficial (cliente): backup `backup-jars-1.4.63-20261128-190129_v39c-dialogo\cliente`, 5 jars verificados identicos al build, servidor 17171 intacto, cliente oficial relanzado y conectado como Kabutosan. Commit de codigo `49a82f446c`.

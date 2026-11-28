@@ -106,3 +106,10 @@ Copy-Item "$src\Mage.Client\target\mage-client-1.4.63.jar","$src\Mage\target\mag
 - Pendiente opcional: repetir el smoke de clic real en el laboratorio (en esta sesión no se pudo
   completar por solapamiento de ventanas con el cliente oficial en uso) y, si se quiere, el LOAD
   en vivo dentro de la instalación oficial.
+## Actualización v39c (2026-11-28 19:02) — DESPLEGADA
+
+- Commit de código v39c: **`49a82f446c`** en `upgrade/official-1.4.63V2` (pusheado).
+- Cambios: rail de ubicaciones y selector de filtro centrados con sus letras; sin cambios de lógica.
+- Build limpio (`build-v39c-clean.log`): `mage-client` SHA256 `3A3893CE...8A15`.
+- Backup oficial: `backup-jars-1.4.63-20261128-190129_v39c-dialogo\cliente\`; 5 jars verificados
+  idénticos; servidor 17171 intacto; cliente oficial relanzado y conectado como Kabutosan.

@@ -420,6 +420,7 @@ implements MageClient {
             label.setForeground(Color.white);
             label.setBounds(0, 0, 180, 30);
         }
+        this.applyCompactToolbar();
         this.setGUISize();
         this.setConnectButtonText(NOT_CONNECTED_BUTTON);
         SwingUtilities.invokeLater(() -> {
@@ -464,7 +465,13 @@ implements MageClient {
     }
 
     private void setWindowTitle() {
-        this.setTitle("XMage  Client: " + (VERSION == null ? "<not available>" : VERSION.toString()) + "  Server: " + (SessionHandler.getSession() != null && SessionHandler.isConnected() ? SessionHandler.getVersionInfo() : NOT_CONNECTED_TEXT));
+        // v40: titulo corto; la version del servidor y los builds completos viven en About.
+        String version = VERSION == null ? "" : VERSION.toString();
+        int buildIndex = version.indexOf(" (build");
+        if (buildIndex > 0) {
+            version = version.substring(0, buildIndex);
+        }
+        this.setTitle("XMage  " + version);
     }
 
     private void updateMatchExitToolbarButton() {
@@ -1804,6 +1811,45 @@ implements MageClient {
      * v40: los textos dinamicos de la barra (panel activo, usuario@servidor) cambian
      * despues del calculo de tamanos; recalcular el ancho preferido evita recortes.
      */
+    /**
+     * v40: barra superior mas limpia. Las acciones secundarias (comentarios, descargas,
+     * acerca de) pasan a un menu "mas opciones"; la memoria solo se muestra si aprieta.
+     */
+    private void applyCompactToolbar() {
+        if (this.mageToolbar == null) {
+            return;
+        }
+        JButton btnMore = new JButton("...");
+        btnMore.setToolTipText("Mas opciones");
+        btnMore.setFocusable(false);
+        final JPopupMenu moreMenu = new JPopupMenu();
+        appendToOverflow(moreMenu, this.btnSendFeedback);
+        appendToOverflow(moreMenu, this.btnDownload);
+        appendToOverflow(moreMenu, this.btnAbout);
+        btnMore.addActionListener(evt -> moreMenu.show(btnMore, 0, btnMore.getHeight()));
+        // barra minimalista: sin separadores verticales
+        for (Component component : this.mageToolbar.getComponents()) {
+            if (component instanceof JToolBar.Separator) {
+                this.mageToolbar.remove(component);
+            }
+        }
+        this.mageToolbar.add(btnMore);
+        if (this.jMemUsageLabel != null) {
+            this.jMemUsageLabel.setVisible(false);
+        }
+    }
+
+    private void appendToOverflow(JPopupMenu menu, JButton source) {
+        if (source == null) {
+            return;
+        }
+        this.mageToolbar.remove(source);
+        JMenuItem item = new JMenuItem(source.getText());
+        item.addActionListener(evt -> source.doClick());
+        menu.add(item);
+        menu.setFont(GUISizeHelper.dialogFont);
+    }
+
     private void refreshToolbarButtonWidths() {
         if (this.mageToolbar == null) {
             return;

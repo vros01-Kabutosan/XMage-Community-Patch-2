@@ -1,5 +1,6 @@
 package mage.client.cards;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
@@ -7,7 +8,10 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.UUID;
+import javax.swing.BorderFactory;
 import javax.swing.JComponent;
+import mage.client.dialog.PreferencesDialog;
+import mage.client.themes.ThemePalette;
 import static mage.client.constants.Constants.CONTENT_MAX_XOFFSET;
 import static mage.client.constants.Constants.FRAME_MAX_HEIGHT;
 import static mage.client.constants.Constants.FRAME_MAX_WIDTH;
@@ -167,6 +171,16 @@ public class BigCard extends JComponent {
 
         text.setFocusable(false);
         scrollPane.setViewportView(text);
+
+        // v40: superficie neutra del tema, sin bisel gris claro.
+        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        Color surface = palette.surfaceElevated;
+        scrollPane.setBackground(surface);
+        scrollPane.getViewport().setBackground(surface);
+        scrollPane.setViewportBorder(BorderFactory.createLineBorder(palette.borderSubtle));
+        text.setBackground(surface);
+        text.setForeground(palette.text);
+        text.setOpaque(true);
 
         add(scrollPane);
         scrollPane.setBounds(20, 220, 210, 130);

@@ -4,6 +4,7 @@ import mage.client.MageFrame;
 import mage.client.SessionHandler;
 import mage.client.cards.BigCard;
 import mage.client.dialog.PreferencesDialog;
+import mage.client.themes.ThemePalette;
 import mage.client.util.GUISizeHelper;
 import mage.constants.Constants;
 import mage.view.ChatMessage.MessageColor;
@@ -97,11 +98,13 @@ public class ChatPanelBasic extends javax.swing.JPanel {
     public ChatPanelBasic() {
         initComponents();
         txtConversation.enableHyperlinksAndCardPopups();
-        setBackground(new Color(0, 0, 0, CHAT_ALPHA));
+        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        Color surface = ThemePalette.alpha(palette.surface, 235);
+        setBackground(surface);
         changeGUISize(GUISizeHelper.chatFont);
         if (jScrollPaneTxt != null) {
-            jScrollPaneTxt.setBackground(new Color(0, 0, 0, CHAT_ALPHA));
-            jScrollPaneTxt.getViewport().setBackground(new Color(0, 0, 0, CHAT_ALPHA));
+            jScrollPaneTxt.setBackground(surface);
+            jScrollPaneTxt.getViewport().setBackground(surface);
             jScrollPaneTxt.setViewportBorder(null);
         }
     }
@@ -217,32 +220,39 @@ public class ChatPanelBasic extends javax.swing.JPanel {
      * @param color       Preferred color. Not used.
      */
     public void receiveMessage(String username, String message, Date time, String turnInfo, MessageType messageType, MessageColor color) {
+        ThemePalette palette = ThemePalette.of(PreferencesDialog.getCurrentTheme());
+        String timestampColor = htmlColor(palette.textMuted);
+        String statusColor = htmlColor(palette.warning);
+        String userInfoColor = htmlColor(palette.info);
+        String myColor = htmlColor(palette.success);
+        String opponentColor = htmlColor(palette.accent);
+        String messageColor = htmlColor(palette.text);
         StringBuilder text = new StringBuilder();
         if (time != null) {
-            text.append(getColoredText(TIMESTAMP_COLOR, timeFormatter.format(time) + getTurnInfoPart(turnInfo) + ": "));
+            text.append(getColoredText(timestampColor, timeFormatter.format(time) + getTurnInfoPart(turnInfo) + ": "));
         }
         String userColor;
         String textColor;
         String userSeparator = " ";
         switch (messageType) {
             case STATUS: // a message to all chat user
-                textColor = STATUS_COLOR;
-                userColor = STATUS_COLOR;
+                textColor = statusColor;
+                userColor = statusColor;
                 break;
             case USER_INFO: // a personal message
-                textColor = USER_INFO_COLOR;
-                userColor = USER_INFO_COLOR;
+                textColor = userInfoColor;
+                userColor = userInfoColor;
                 break;
             default:
-                userColor = SessionHandler.getUserName().equals(username) ? MY_COLOR : OPPONENT_COLOR;
-                textColor = MESSAGE_COLOR;
+                userColor = SessionHandler.getUserName().equals(username) ? myColor : opponentColor;
+                textColor = messageColor;
                 userSeparator = ": ";
         }
         if (color == MessageColor.ORANGE) {
-            textColor = "Orange";
+            textColor = htmlColor(palette.warning);
         }
         if (color == MessageColor.YELLOW) {
-            textColor = "Yellow";
+            textColor = htmlColor(palette.warning);
         }
         if (messageType == MessageType.WHISPER_FROM) {
             if (username.equalsIgnoreCase(SessionHandler.getUserName())) {
@@ -277,12 +287,12 @@ public class ChatPanelBasic extends javax.swing.JPanel {
             appendToConversation(text.toString());
         } else if (cachedProfanityFilterValue.equals("1")) {
             if (username != null && !username.isEmpty()) {
-                text.append(getColoredText("black", username + userSeparator));
+                text.append(getColoredText(htmlColor(palette.textMuted), username + userSeparator));
             }
-            text.append(getColoredText(textColor, ManaSymbols.replaceSymbolsWithHTML("<font color=black size=-2>" + message + "</font> <font size=-2>Profanity detected.  Type: <font color=green>/w " + SessionHandler.getUserName() + " profanity 0</font>' to turn the filter off</font></font>", ManaSymbols.Type.CHAT)));
+            text.append(getColoredText(textColor, ManaSymbols.replaceSymbolsWithHTML("<font color='" + htmlColor(palette.textMuted) + "' size=-2>" + message + "</font> <font size=-2>Profanity detected.  Type: <font color=green>/w " + SessionHandler.getUserName() + " profanity 0</font>' to turn the filter off</font></font>", ManaSymbols.Type.CHAT)));
             appendToConversation(text.toString());
         } else if (cachedProfanityFilterValue.equals("2")) {
-            text.append(getColoredText(textColor, ManaSymbols.replaceSymbolsWithHTML("<font color=black size=-2>" + username + ": Profanity detected.  To make it less strict, type: </font> <font color=green size=-2>/w " + SessionHandler.getUserName() + " profanity 1</font>", ManaSymbols.Type.CHAT)));
+            text.append(getColoredText(textColor, ManaSymbols.replaceSymbolsWithHTML("<font color='" + htmlColor(palette.textMuted) + "' size=-2>" + username + ": Profanity detected.  To make it less strict, type: </font> <font color=green size=-2>/w " + SessionHandler.getUserName() + " profanity 1</font>", ManaSymbols.Type.CHAT)));
             appendToConversation(text.toString());
         }
     }
@@ -293,6 +303,10 @@ public class ChatPanelBasic extends javax.swing.JPanel {
 
     protected String getColoredText(String color, String text) {
         return "<font color='" + color + "'>" + text + "</font>";
+    }
+
+    private static String htmlColor(Color color) {
+        return String.format("#%02x%02x%02x", color.getRed(), color.getGreen(), color.getBlue());
     }
 
     /**

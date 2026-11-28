@@ -513,6 +513,11 @@ extends JPanel {
                     GamePanel.this.xcpRefreshBattlefields();
                     GamePanel.this.xcpRevalidateAncestors();
                     GamePanel.this.updatePhaseSummaryBounds();
+                    if (GamePanel.this.handContainer != null) {
+                        GamePanel.this.handContainer.fitToArea(
+                                GamePanel.this.handContainer.getWidth(),
+                                GamePanel.this.handContainer.getHeight());
+                    }
                     GamePanel.this.repaint();
                 });
                 SwingUtilities.invokeLater(() -> SwingUtilities.invokeLater(() -> {
@@ -698,6 +703,11 @@ extends JPanel {
         this.setGUISize(true);
         this.stackObjects.changeGUISize();
         this.handContainer.changeGUISize();
+        SwingUtilities.invokeLater(() -> {
+            if (this.handContainer != null) {
+                this.handContainer.fitToArea(this.handContainer.getWidth(), this.handContainer.getHeight());
+            }
+        });
         for (PlayAreaPanel playAreaPanel : this.players.values()) {
             playAreaPanel.changeGUISize();
         }

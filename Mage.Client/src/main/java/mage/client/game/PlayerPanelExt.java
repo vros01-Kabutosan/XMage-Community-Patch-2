@@ -260,6 +260,16 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         }
     }
 
+    private void setCounterRowVisible(JComponent icon, JLabel label, int amount) {
+        boolean visible = amount != 0;
+        if (icon != null && icon.isVisible() != visible) {
+            icon.setVisible(visible);
+        }
+        if (label != null && label.isVisible() != visible) {
+            label.setVisible(visible);
+        }
+    }
+
     private boolean isCardsPlayable(Collection<CardView> cards, GameView gameView, Set<UUID> possibleTargets) {
         if (cards == null || gameView == null) {
             return false;
@@ -416,6 +426,12 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         setTextForLabel("experience", experienceLabel, experience, experienceCounters, false, defaultTextColor);
         setTextForLabel("rad", radLabel, rad, radCounters, false, defaultTextColor);
         setTextForLabel("ticket", ticketLabel, ticket, ticketCounters, false, defaultTextColor);
+        // v40: los contadores a cero no se muestran (declutter); reaparecen al activarse.
+        setCounterRowVisible(poison, poisonLabel, poisonCounters);
+        setCounterRowVisible(energy, energyLabel, energyCounters);
+        setCounterRowVisible(experience, experienceLabel, experienceCounters);
+        setCounterRowVisible(rad, radLabel, radCounters);
+        setCounterRowVisible(ticket, ticketLabel, ticketCounters);
         setTextForLabel("hand zone", handLabel, hand, player.getHandCount(), false, defaultTextColor);
         int libraryCards = player.getLibraryCount();
         if (libraryCards > 99) {
@@ -862,6 +878,12 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         ticket.setOpaque(false);
         setTextForLabel("ticket", ticketLabel, ticket, 0, false);
         ticketLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        // v40: arrancan ocultos; update() los muestra solo si tienen valor.
+        setCounterRowVisible(poison, poisonLabel, 0);
+        setCounterRowVisible(energy, energyLabel, 0);
+        setCounterRowVisible(experience, experienceLabel, 0);
+        setCounterRowVisible(rad, radLabel, 0);
+        setCounterRowVisible(ticket, ticketLabel, 0);
 
         // graveyard
         r = new Rectangle(sizeMod(21), sizeMod(21));

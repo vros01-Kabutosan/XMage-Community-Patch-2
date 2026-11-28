@@ -88,3 +88,9 @@
 - Bug: la mano se reducia sola por el auto-fit de v40 (realimentacion con el espacio disponible). Se elimina itToArea y sus llamadas; la mano usa siempre el tamano configurado en Preferencias.
 - Verificacion: capturas `43-mano-t0` y `44-mano-t60` identicas (tema Default, 4K).
 - Desplegado: cliente oficial con jar `829B8744…7BE910E`; backup `…_v40\cliente\mage-client-1.4.63.jar.v40-hotfix-lobby`; servidor 17171 intacto.
+## Ajustes de partida y sideboard (2026-11-29, desplegado)
+
+- Log colapsado al inicio + fondo oscuro opaco y texto claro; reintentos a 250/700/1400 ms y min-size 0 del split derecho.
+- Fases agrupadas con separacion fija; energia siempre visible en el panel de jugador.
+- Sideboard: `Mazo principal`/`Banquillo`, `Brillo`/`Mas antigua` y tabla con tokens/anchos.
+- Evidencia: capturas 46–49. Jar oficial `8240FD6F…C814229`; backup `..._v40\cliente\mage-client-1.4.63.jar.v40-handfix`; servidor 17171 intacto. Commits: `1021b6bae0` (codigo).

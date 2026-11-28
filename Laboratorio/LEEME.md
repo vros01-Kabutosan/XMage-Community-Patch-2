@@ -268,3 +268,10 @@ en `CHECKPOINT-2026-11-09-fix-token-api.md`):
     - Fix: se elimina el auto-fit (campo, metodo y llamadas en HandPanel/GamePanel); la mano vuelve a usar siempre GUISizeHelper.handCardDimension (escala configurada por el usuario). Verificado en laboratorio con capturas a 0 s y 60 s identicas (`43-mano-t0.png` / `44-mano-t60.png`).
     - Desplegado en cliente oficial: `mage-client-1.4.63.jar` SHA256 `829B874408ED355F059208E8D69298A50034BF4A7240F54C2018468027BE910E`; backup del jar anterior en `backup-jars-1.4.63-20261128-2355_v40\cliente\mage-client-1.4.63.jar.v40-hotfix-lobby`. Servidor 17171 intacto.
     - Efecto secundario conocido: el cierre forzado del cliente para copiar el jar marco la partida en curso como abandonada (aparece en el lobby); no afecta a la instalacion ni al servidor.
+37. Ajustes de partida y sideboard v40 (2026-11-29, **desplegado**):
+    - Mano: eliminado el auto-fit que la reducia sola; usa el tamano configurado (capturas 43/44 identicas).
+    - Log: arranca **colapsado** al empezar la partida y, al expandirlo, usa fondo oscuro opaco con texto claro para leerse sobre el arte (`ChatPanelBasic`), con reintentos diferidos porque la restauracion de splitters lo reabria.
+    - Fases: etiquetas medidas y agrupadas con separacion fija (antes celdas iguales a todo el ancho).
+    - Panel de jugador: la energia ya se muestra siempre (antes se ocultaba al estar a 0).
+    - Sideboard: cabecera `Mazo principal` / `Banquillo` en espanol, botones `Brillo`/`Mas antigua`, tabla con colores del tema y anchos legibles (`DragCardGrid`/`CardsList`).
+    - Verificado en laboratorio con capturas `46` (log colapsado), `47` (sideboard), `48/49` (fases y log final). Desplegado en el cliente oficial con jar SHA256 `8240FD6F…C814229`; backup previo en `..._v40\cliente\mage-client-1.4.63.jar.v40-handfix`; servidor 17171 intacto.

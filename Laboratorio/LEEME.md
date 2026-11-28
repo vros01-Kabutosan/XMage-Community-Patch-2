@@ -256,3 +256,10 @@ en `CHECKPOINT-2026-11-09-fix-token-api.md`):
     - Build limpio del módulo cliente: `mage-client-1.4.63.jar` SHA256 `3B5C8830…85151`. Smoke de lobby en 17191 con tema Slate + FlatLaf dark, sin excepciones; capturas en `LAB-UI-1.4.62-V2\capturas\20261128-ui-v40\`.
     - Herramientas: `tools\PrefsSet.java`, `tools\phasebar-preview\PhaseBarPreview.java`, `ui-real.ps1` con `XCP_HWND` (solo laboratorio).
     - **Pendiente antes de desplegar**: smoke dentro de partida con captura real de la barra (no se pudo automatizar el clic en esta sesión) y el resto de F1/F2 del `INFORME-REMODELACION-UI-2026-11-28.md` (paneles de jugador, log, carta grande, barra superior de un renglón, ventanas). Detalle completo en `CHECKPOINT-2026-11-28-ui-v40.md`.
+
+35. Despliegue oficial UI v40 (2026-11-28, **cliente desplegado; servidor 17171 intacto**):
+    - Artefacto: solo `mage-client\lib\mage-client-1.4.63.jar` → SHA256 `EF1D70F708A99C7A81B5EA85EBBD7D4205E4A4D21F814F426C48D11CB65866DD` (hotfix del lobby incluido).
+    - Backup: `xmage\backup-jars-1.4.63-20261128-2355_v40\cliente\mage-client-1.4.63.jar` (v39c, `3A3893CE…348A15`) y `…jar.v40-inicial` (`60344EC8…E3C766`).
+    - Verificación: build limpio del módulo cliente, `verificar-mods.sh` 66 OK/0 fallos, smoke de laboratorio (lobby, partida vs IA, overlay F1, Game End, Preferencias). Tras desplegar se detectó y corrigió un bloque blanco del lobby en tema claro (`fillsViewportHeight`); cliente oficial relanzado con el jar corregido y conectado al 17171. Capturas: `Laboratorio\capturas-v40-oficial.png` y `capturas-v40-oficial-hotfix.png`.
+    - El servidor oficial 17171 y sus jars no se tocaron. El cliente oficial se cerró a la fuerza para copiar el jar (el cierre limpio no terminó en 15 s) y se relanzó con la misma línea de comandos (`-Dsun.java2d.uiScale=1.5`).
+    - Tema: la instalación sigue en `Default`; para ver el rediseño oscuro hay que elegir en Preferencias → GUI Theme = `Slate arcano` y L&F = `FlatLaf dark` (retroceso: volver a Default/Nimbus).

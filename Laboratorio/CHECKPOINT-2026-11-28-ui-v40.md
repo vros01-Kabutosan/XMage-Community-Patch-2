@@ -76,3 +76,10 @@
 - Jar anterior del lab: copiar `cliente/lib/mage-client-1.4.63.jar.pre-v40` sobre `mage-client-1.4.63.jar`.
 - Instalación oficial **intacta** (servidor 17171 y cliente oficial sin tocar).
 - Permisos Windows: la reparación de ACL dejó backups y scripts en `Laboratorio/_acl-repair-20261128/` (comandos `ROLLBACK` impresos en el informe).
+
+## Despliegue oficial v40 (2026-11-28)
+
+- Cliente oficial actualizado solo con `mage-client-1.4.63.jar` SHA256 `EF1D70F7…5866DD` (hotfix de lobby incluido); servidor 17171 y sus jars intactos.
+- Backup en `xmage\backup-jars-1.4.63-20261128-2355_v40\cliente\`: v39c (`3A3893CE…`) y v40 inicial (`60344EC8…`).
+- Verificación post-despliegue: cliente arranca, conecta al 17171, título `XMage 1.4.63-V2`, toolbar compacta en español y lobby con columnas nuevas; se corrigió el bloque blanco del lobby en tema claro antes de cerrar. Capturas `capturas-v40-oficial-hotfix.png`.
+- El tema de la instalación sigue en `Default`; para el rediseño oscuro: Preferencias → GUI Theme = Slate arcano + L&F = FlatLaf dark (retroceso por tema/L&F).

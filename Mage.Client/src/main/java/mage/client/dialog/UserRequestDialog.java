@@ -2,6 +2,7 @@ package mage.client.dialog;
 
 import mage.client.MageFrame;
 import mage.client.util.GUISizeHelper;
+import mage.client.util.gui.DialogKit;
 import mage.constants.PlayerAction;
 import mage.view.UserRequestMessage;
 
@@ -22,6 +23,10 @@ public class UserRequestDialog extends MageDialog {
     public UserRequestDialog() {
         initComponents();
         setGUISize();
+        // v40: superficie y tipografia del tema
+        this.getContentPane().setBackground(DialogKit.palette().surface);
+        this.lblText.setForeground(DialogKit.palette().text);
+        this.lblText.setFont(GUISizeHelper.dialogFont);
     }
 
     private void setGUISize() {
@@ -86,6 +91,28 @@ public class UserRequestDialog extends MageDialog {
         this.pack();
         this.revalidate();
         this.repaint();
+
+        // v40: jerarquia visual y teclado (Enter = primario, Esc = secundario)
+        javax.swing.JButton primary = null;
+        javax.swing.JButton secondary = null;
+        for (javax.swing.JButton button : new javax.swing.JButton[]{this.btn1, this.btn2, this.btn3}) {
+            if (!button.isVisible()) {
+                continue;
+            }
+            DialogKit.Role role = DialogKit.roleOf(button.getText());
+            DialogKit.styleButton(button, role);
+            if (role == DialogKit.Role.PRIMARY && primary == null) {
+                primary = button;
+            }
+            if (secondary == null) {
+                secondary = button;
+            }
+        }
+        if (primary == null) {
+            primary = secondary;
+        }
+        DialogKit.installKeys(this.getRootPane(), primary, secondary);
+
         this.setModal(true);
         this.setVisible(true);
     }

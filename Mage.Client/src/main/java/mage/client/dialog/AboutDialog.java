@@ -1,6 +1,7 @@
 package mage.client.dialog;
 
 import mage.client.MageFrame;
+import mage.client.util.gui.DialogKit;
 import mage.utils.MageVersion;
 
 import javax.swing.*;
@@ -21,6 +22,21 @@ public class AboutDialog extends MageDialog {
     public AboutDialog() {
         initComponents();
         panelDevs.setText(devsList + " and hundreds of other developers from https://github.com/magefree/mage/graphs/contributors");
+        // v40: textos en espanol y superficie del tema
+        setTitle("Acerca de XMage");
+        jLabel1.setText("Cliente XMage");
+        jLabel2.setText("Cortesia: BetaSteward@googlemail.com. Web: http://xmage.de/");
+        labelDevs.setText("Desarrolladores:");
+        btnOk.setText("Cerrar");
+        btnWhatsNew.setText("Novedades");
+        getContentPane().setBackground(DialogKit.palette().surface);
+        panelDevs.setBackground(DialogKit.palette().surface);
+        panelDevs.setForeground(DialogKit.palette().text);
+        panelDevs.setOpaque(true);
+        scrollDevs.setOpaque(false);
+        scrollDevs.getViewport().setOpaque(false);
+        DialogKit.styleButton(btnOk, DialogKit.Role.PRIMARY);
+        DialogKit.styleButton(btnWhatsNew, DialogKit.Role.SECONDARY);
     }
 
     public void showDialog(MageVersion version) {

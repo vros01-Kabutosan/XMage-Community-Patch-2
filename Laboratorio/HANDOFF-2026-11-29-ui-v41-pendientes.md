@@ -1,62 +1,74 @@
-# HANDOFF 2026-11-29 — UI v41 pendientes (mareo/avatar/paneles)
+# HANDOFF 2026-11-29 — UI v41 (mareo/avatar/paneles): verificado, falta despliegue
 
 **Punto exacto de continuación:** rama `ui/v40-f0-f1` de
-`J:\MTG\Laboratorio\XMage-1.4.62V1-src`, últimos commits v41 + microfixes + fix de
-fuente de valores (sin commitear al cierre del 2026-11-29; ver estado git).
-Laboratorio montado con `J:\MTG\Laboratorio\lanzar-lab-v41-smoke.ps1` (modo
-`create,play`) y capturas con `J:\MTG\Laboratorio\capturar-lab-v41.ps1`
-(`-WaitSeconds 110`), recortes con `J:\MTG\Laboratorio\crop-sonda.ps1` (usa la
-captura más reciente; ajustar regiones Y según alto del panel).
+`J:\MTG\Laboratorio\XMage-1.4.62V1-src`, commits `dad4583043` (v41),
+`6243b0aa89` (hotfix fuente/celdas) y `b44ad42320` (fix X del mareo), los tres
+pusheados al fork. Doc en rama `docs-v2-20261121` de `J:\MTG`.
+Laboratorio: `J:\MTG\Laboratorio\lanzar-lab-v41-smoke.ps1` (modos `create,hotkeys,play`),
+capturas `capturar-lab-v41.ps1`, recortes `crop-sonda.ps1`, paradas `matar-lab.ps1`.
+Maven: `C:/Users/vros0/apache-maven-3.9.6/bin/mvn.cmd` (no está en PATH).
 
-## Pendiente 1 — libraryLabel mostraba "..." : RESUELTO 2026-11-29
+## Pendiente 1 — libraryLabel mostraba "..." : RESUELTO
 
-Causa raíz (demostrada con volcado runtime en `debug-panel.txt`): los valores del
-panel usan `fontValuesZero/NonZero`, que se derivaban de `this.getFont()` —y ese
-font YA venía escalado por `sizeMod()` en `createAllComponents` (línea ~133)—,
-produciendo doble escalado (font 41 px en lab con GUI scale alto). "53" en bold a
-41 px mide 48 px y no cabe en la celda de 46 px → JLabel elisiona a "...".
-Los valores de 1 dígito sí cabían, por eso solo fallaba biblioteca.
-Fix aplicado en `PlayerPanelExt.createAllComponents`:
-`fontValuesZero/NonZero = this.defaultFont.deriveFont(Font.PLAIN/BOLD)` (sin
-re-escalar). Además las celdas de labels de zona quedaron fijas
-`sizeMod(24), sizeMod(24), sizeMod(24)` en el GroupLayout (horizontal y vertical).
-Evidencia: capturas `v41-lab-025027.png` y `v41-lab-030633.png` (biblioteca 53/60
-visible, columnas alineadas, vida protagonista, badge de vida en esquina del
-avatar sin tapar la cara).
+Causa raíz: doble escalado de fuente en `PlayerPanelExt` (`fontValuesZero/NonZero`
+derivaban de un font ya escalado por `sizeMod()`). Fix en `6243b0aa89`:
+`defaultFont.deriveFont(...)` sin re-escalar + celdas fijas `sizeMod(24)`.
+Evidencia: `v41-lab-025027.png` / `v41-lab-030633.png` (biblioteca 53/60 visible).
 
-## Pendiente 2 — smoke-agent modo play: mulligan dentro de GamePane
+## Pendiente 2 — smoke-agent modo play y evidencia de mareo: RESUELTO
 
-`SmokeAgent.java` (LAB-UI-1.4.62-V2/tools/smoke-agent/) tiene ahora modo `play`:
-tras entrar en GamePane resuelve mulligan y pulsa F2 (pasar prioridad) vía
-inputMap/actionMap cada 1,2 s durante 5 min. Compilar SIEMPRE con
-`javac --release 8` (el cliente del lab corre con JRE 1.8.0_201) y empaquetar con
-`jar cfm smoke-agent.jar MANIFEST.MF -C classes .` (incluir clases internas
-`SmokeAgent$*.class`, si no el cliente muere al arrancar). Si el jar está
-bloqueado: `matar-lab.ps1` antes.
-Estado: los pases F2 funcionan (log `pases F2: N`), pero el mulligan no se
-resuelve: el volcado `dumpUI()` (log cliente-lab.log, ~26 s) muestra que los
-botones "Mulligan" (x2) viven DENTRO de `GamePane` (55 botones), no en un diálogo
-con título/label "mulligan"; por eso `findMulliganKeep()` no los encuentra.
-Siguiente paso: en `findMulliganKeep()`, escanear directamente los botones de
-`mage.client.game.GamePanel`/GamePane y pulsar el que tenga texto
-`(?i)^keep.*$` (o el par del botón "Mulligan" que corresponda a mantener mano);
-si ninguno, volcar todos los textos de botones de GamePane una vez para
-identificarlo. Con mulligan resuelto, la IA juega criaturas y el badge de mareo
-centrado será visible en capturas (+110 s / +155 s).
+`SmokeAgent.java` (LAB-UI-1.4.62-V2/tools/smoke-agent/, **gitignored, no commiteable**;
+compilar SIEMPRE `javac -encoding UTF-8 --release 8 -d classes SmokeAgent.java` y
+empaquetar `jar cfm smoke-agent.jar MANIFEST.MF -C classes .`; si el jar está
+bloqueado, `matar-lab.ps1` antes). Estado final del agente:
 
-## Pendiente 3 — despliegue oficial
+- Mazos deterministas: `forceDecks` usa `NewPlayerPanel.setDeckFile` (p1 = Affinity
+  2004) y `TablePlayerPanel.setPlayerDeck` (IA = Cali-Nightmare 1998, whose
+  Recurring Nightmare reanima criaturas cada turno → ventanas de mareo repetidas).
+- Mulligan: botón `Keep` dentro de GamePane (no en diálogo) → `doClick`.
+- Starting player: el query GAME_TARGET de "Select a starting player" se contesta
+  por reflexión con `SessionHandler.sendPlayerUUID(gameId, playerId)` (la UI no lo
+  mostraba); guardado por `lastTargetMessageId`.
+- Descartes/selecciones: filtros de cartas con `contains("CardPanel")` (las clases
+  concretas son `CardPanelRenderModeMTGO/Image`, no terminan en "CardPanel");
+  clic sintético en carta choosable de la mano + confirmación de botones
+  ok/done/confirm visibles.
+- Mesa: reintento de `btnOK` cada ~10 s si `NewTableDialog` sigue abierto.
+- Overlay de atajos: F1 lo ABRE (toggle); ahora se oculta por nombre
+  (`mage.client.game.HotkeysOverlay.setVisible(false)`), no con F1.
+- **Evidencia de mareo**: `logBattlefield` lee `hasSickness()`/`isCreature()` de cada
+  carta; al detectar criatura con mareo exporta (EDT, `invokeAndWait`) la imagen
+  renderizada vía `renderCard` privado por reflexión (fallback `paint`) a
+  `~/.qoder/tmp/J--MTG/crops/card-sick-<nombre>-<HHmmss>.png` + pantalla completa
+  con `java.awt.Robot` (`pantalla-sick-<HHmmss>.png`), y una carta sana de
+  comparación. Máx. 2 dumps con mareo + 1 sana por ejecución.
+
+Hallazgo y fix de código: el `drawPolygon` de `CardRenderer.drawOverlays` con
+puntos `{x1,x2,x1,x2}/{y1,y1,y2,y2}` dibuja un **reloj de arena** (barras
+horizontales), no una X. Fix `b44ad42320`: dos `Line2D.Double` por capa.
+Evidencia commiteable en `parches/evidencia-20261129-v41-mareo/`:
+01 pre-fix (reloj de arena), 02 sana, 03 post-fix (X centrada translúcida sobre
+la ilustración, texto legible), 04 pantalla de partida.
+
+Nota: las capturas de pantalla completa pueden salir con otras ventanas del
+escritorio encima (p. ej. la app de chat); el dump de carta es la evidencia
+limpia porque renderiza el componente fuera de pantalla.
+
+## Pendiente 3 — despliegue oficial: ÚNICO PENDIENTE
 
 NO desplegado. Requiere: aprobación expresa de Kabutosan, cerrar cliente oficial,
-backup de jars en `Instalacion-XMage\xmage\backup-jars-*`, y NUNCA tocar el
-servidor oficial 17171.
+backup de jars en `Instalacion-XMage\xmage\backup-jars-<version>-<fecha>\`, y
+NUNCA tocar el servidor oficial 17171 ni su DB. Jar a desplegar:
+`Mage.Client/target/mage-client-1.4.63.jar` (y shaded) del commit `b44ad42320`;
+el jar anterior del lab quedó en `LAB-UI-1.4.62-V2/backup-jars-v41a/` como
+referencia de retroceso del laboratorio.
 
 ## Prompt listo para el siguiente worker
 
-> Continúa la UI v41 de XMage en J:\MTG\Laboratorio\XMage-1.4.62V1-src (rama
-> ui/v40-f0-f1). Lee CHECKPOINT-2026-11-29-ui-v41.md y este HANDOFF. Completa el
-> modo play del smoke-agent (pendiente 2) para resolver el mulligan pulsando el
-> botón Keep dentro de GamePane, relanza el lab (`lanzar-lab-v41-smoke.ps1`),
-> captura (`capturar-lab-v41.ps1 -WaitSeconds 110`) y verifica el badge de mareo
-> centrado y translúcido sobre una criatura con mareo. Commitea los cambios de
-> código en ui/v40-f0-f1 y la doc en docs-v2-20261121. Después despliega en
-> oficial SOLO con aprobación de Kabutosan (backup previo).
+> Continúa la UI v41 de XMage. Lee `CHECKPOINT-2026-11-29-ui-v41.md` y este
+> HANDOFF. Todo el código está verificado en laboratorio (17191) y pusheado en
+> `ui/v40-f0-f1` (hasta `b44ad42320`). Lo único pendiente es el despliegue
+> oficial: pide aprobación a Kabutosan, haz backup de jars, cierra solo el
+> cliente oficial, copia los jars nuevos y verifica en oficial sin tocar 17171.
+> Si algo falla, retroceso al jar respaldado. Al terminar un bloque de trabajo,
+> `matar-lab.ps1` para dejar el laboratorio apagado.

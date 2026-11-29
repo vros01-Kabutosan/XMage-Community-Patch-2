@@ -39,7 +39,7 @@ $cliArgs = @(
     "-Dxmage.prefs.node=XMageLabUIv2/mage/client",
     "-Dfile.encoding=UTF-8",
     "-Dsun.jnu.encoding=UTF-8",
-    "-javaagent:`"$labDir\tools\smoke-agent\smoke-agent.jar=create,play`"",
+    "-javaagent:`"$labDir\tools\smoke-agent\smoke-agent.jar=create,hotkeys,play`"",
     "-jar", "`"$cliJar`""
 )
 $cli = Start-Process -FilePath $java -ArgumentList $cliArgs -WorkingDirectory "$labDir\cliente" `

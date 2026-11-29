@@ -319,31 +319,14 @@ public class PhaseTrackBar extends JComponent {
     }
 
     private void layoutPhaseCells(Graphics2D g, int w) {
-        int pad = Math.max(4, Math.round(8f * scale()));
-        Font font = nameFont(true);
-        FontMetrics fm = g.getFontMetrics(font);
-        int pillPad = Math.round(9f * scale());
-        int gap = Math.max(8, Math.round(14f * scale()));
-        int sum = 0;
-        int[] labelWidths = new int[PHASES.length];
+        // v42: los hitos ocupan siempre casi toda la barra. En v41, cuando las
+        // píldoras cabían holgadas, se agrupaban al centro y la pista blanca
+        // quedaba medio vacía; ahora se reparten a lo ancho completo.
+        int pad = Math.max(2, Math.round(4f * scale()));
+        int cellWidth = Math.max(1, (w - 2 * pad) / PHASES.length);
         for (int i = 0; i < PHASES.length; i++) {
-            labelWidths[i] = fm.stringWidth(LABELS_ES[i]);
-            sum += labelWidths[i] + 2 * pillPad;
-        }
-        int total = sum + gap * (PHASES.length - 1);
-        if (total <= w - 2 * pad) {
-            int x = (w - total) / 2;
-            for (int i = 0; i < PHASES.length; i++) {
-                phaseLeft[i] = x;
-                phaseRight[i] = x + labelWidths[i] + 2 * pillPad;
-                x = phaseRight[i] + gap;
-            }
-        } else {
-            int cellWidth = Math.max(1, (w - 2 * pad) / PHASES.length);
-            for (int i = 0; i < PHASES.length; i++) {
-                phaseLeft[i] = pad + i * cellWidth;
-                phaseRight[i] = phaseLeft[i] + cellWidth;
-            }
+            phaseLeft[i] = pad + i * cellWidth;
+            phaseRight[i] = phaseLeft[i] + cellWidth;
         }
         phaseLayoutReady = true;
     }
@@ -354,7 +337,7 @@ public class PhaseTrackBar extends JComponent {
             return -1;
         }
         if (!phaseLayoutReady) {
-            int padX = Math.max(4, Math.round(8f * scale()));
+            int padX = Math.max(2, Math.round(4f * scale()));
             int cellWidth = Math.max(1, (width - 2 * padX) / PHASES.length);
             if (x < padX || x >= padX + cellWidth * PHASES.length) {
                 return -1;

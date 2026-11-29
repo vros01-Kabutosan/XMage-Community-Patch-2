@@ -277,6 +277,12 @@ public class DeckEditorPanel extends javax.swing.JPanel {
                     this.btnLoad.setVisible(false);
                 }
                 this.deckArea.showSideboard(true);
+                // v42: accesibilidad del banquillo — textos claros, ayuda emergente
+                // y foco inicial en el botón de envío para poder usar solo el teclado
+                this.btnSubmit.setToolTipText("Envía el mazo con los cambios del banquillo y empieza la partida");
+                this.btnSubmitTimer.setToolTipText("Envío automático cuando termina la cuenta atrás");
+                this.txtDeckName.setToolTipText("Nombre de tu mazo");
+                SwingUtilities.invokeLater(() -> this.btnSubmit.requestFocusInWindow());
                 countdown.stop();
                 this.timeout = visibleTimer;
                 setTimeout(timeout);
@@ -789,8 +795,8 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         }
         if (timeToSubmit > 0) {
             timeToSubmit--;
-            btnSubmitTimer.setText("Submit (" + timeToSubmit + ')');
-            btnSubmitTimer.setToolTipText("Submit your deck in " + timeToSubmit + " seconds!");
+            btnSubmitTimer.setText("Enviar (" + timeToSubmit + " s)"); // v42: SB en español
+            btnSubmitTimer.setToolTipText("Envía tu mazo con los cambios del banquillo. Quedan " + timeToSubmit + " segundos.");
         }
     }
 
@@ -1097,7 +1103,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
 
         lblDeckName.setForeground(ThemePalette.of(PreferencesDialog.getCurrentTheme()).text);
         lblDeckName.setLabelFor(txtDeckName);
-        lblDeckName.setText("Deck Name:");
+        lblDeckName.setText("Nombre del mazo:");
 
         javax.swing.GroupLayout panelDeckNameLayout = new javax.swing.GroupLayout(panelDeckName);
         panelDeckName.setLayout(panelDeckNameLayout);
@@ -1124,7 +1130,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         panelDeckCreate.setOpaque(false);
 
         btnNew.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/state_active.png"))); // NOI18N
-        btnNew.setText("NEW");
+        btnNew.setText("NUEVO");
         btnNew.setIconTextGap(2);
         btnNew.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1133,7 +1139,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         });
 
         btnGenDeck.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/card_panel.png"))); // NOI18N
-        btnGenDeck.setText("Generate");
+        btnGenDeck.setText("Generar");
         btnGenDeck.setIconTextGap(1);
         btnGenDeck.setName("btnGenDeck"); // NOI18N
         btnGenDeck.addActionListener(new java.awt.event.ActionListener() {
@@ -1167,7 +1173,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         panelDeckLoad.setOpaque(false);
 
         btnLoad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/search_24.png"))); // NOI18N
-        btnLoad.setText("LOAD");
+        btnLoad.setText("CARGAR");
         btnLoad.setIconTextGap(2);
         btnLoad.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1210,7 +1216,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         panelDeckSave.setOpaque(false);
 
         btnSave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/sideboard_out.png"))); // NOI18N
-        btnSave.setText("SAVE");
+        btnSave.setText("GUARDAR");
         btnSave.setIconTextGap(2);
         btnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1253,9 +1259,11 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         panelDeckDraft.setOpaque(false);
 
         btnSubmit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/state_finished.png"))); // NOI18N
-        btnSubmit.setText("SUBMIT");
+        btnSubmit.setText("ENVIAR"); // v42: SB en español
         btnSubmit.setIconTextGap(2);
         btnSubmit.setName("btnSubmit"); // NOI18N
+        btnSubmit.getAccessibleContext().setAccessibleName("Enviar mazo");
+        btnSubmit.getAccessibleContext().setAccessibleDescription("Envía el mazo con los cambios del banquillo y empieza la partida");
         btnSubmit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSubmitActionPerformed(evt);
@@ -1264,9 +1272,11 @@ public class DeckEditorPanel extends javax.swing.JPanel {
 
         btnSubmitTimer.setFont(GUISizeHelper.dialogFont.deriveFont(java.awt.Font.BOLD, Math.max(10f, 11f * GUISizeHelper.dialogGuiScale))); // v40: fuente escalable
         btnSubmitTimer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/state_finished.png"))); // NOI18N
-        btnSubmitTimer.setText("<html>Submit<br>in 1 min");
+        btnSubmitTimer.setText("<html>Enviar<br>en 1 min"); // v42: SB en español
         btnSubmitTimer.setIconTextGap(2);
         btnSubmitTimer.setName("btnSubmitTimer"); // NOI18N
+        btnSubmitTimer.getAccessibleContext().setAccessibleName("Enviar mazo (cuenta atrás)");
+        btnSubmitTimer.getAccessibleContext().setAccessibleDescription("Envía el mazo automáticamente cuando termina la cuenta atrás del banquillo");
         btnSubmitTimer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSubmitTimerActionPerformed(evt);
@@ -1301,7 +1311,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
         panelDeckLands.setOpaque(false);
 
         btnAddLand.setIcon(new javax.swing.ImageIcon(getClass().getResource("/buttons/type_land.png"))); // NOI18N
-        btnAddLand.setText("Lands");
+        btnAddLand.setText("Tierras");
         btnAddLand.setIconTextGap(2);
         btnAddLand.setName("btnAddLand"); // NOI18N
         btnAddLand.addActionListener(new java.awt.event.ActionListener() {
@@ -1310,7 +1320,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
             }
         });
 
-        btnLegality.setText("Validate");
+        btnLegality.setText("Validar");
         btnLegality.setIconTextGap(2);
         btnLegality.setName("btnLegality"); // NOI18N
         btnLegality.addActionListener(new java.awt.event.ActionListener() {
@@ -1344,7 +1354,7 @@ public class DeckEditorPanel extends javax.swing.JPanel {
 
         panelDeckExit.setOpaque(false);
 
-        btnExit.setText("Exit");
+        btnExit.setText("Salir");
         btnExit.setIconTextGap(2);
         btnExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

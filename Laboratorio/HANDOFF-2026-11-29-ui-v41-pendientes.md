@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-29 — UI v41 (mareo/avatar/paneles): verificado, falta despliegue
+# HANDOFF 2026-11-29 — UI v41 (mareo/avatar/paneles): verificado y DESPLEGADO
 
 **Punto exacto de continuación:** rama `ui/v40-f0-f1` de
 `J:\MTG\Laboratorio\XMage-1.4.62V1-src`, commits `dad4583043` (v41),
@@ -54,21 +54,23 @@ Nota: las capturas de pantalla completa pueden salir con otras ventanas del
 escritorio encima (p. ej. la app de chat); el dump de carta es la evidencia
 limpia porque renderiza el componente fuera de pantalla.
 
-## Pendiente 3 — despliegue oficial: ÚNICO PENDIENTE
+## Pendiente 3 — despliegue oficial: RESUELTO 2026-11-29
 
-NO desplegado. Requiere: aprobación expresa de Kabutosan, cerrar cliente oficial,
-backup de jars en `Instalacion-XMage\xmage\backup-jars-<version>-<fecha>\`, y
-NUNCA tocar el servidor oficial 17171 ni su DB. Jar a desplegar:
-`Mage.Client/target/mage-client-1.4.63.jar` (y shaded) del commit `b44ad42320`;
-el jar anterior del lab quedó en `LAB-UI-1.4.62-V2/backup-jars-v41a/` como
-referencia de retroceso del laboratorio.
+Aprobación expresa de Kabutosan recibida. Despliegue solo de cliente con
+`desplegar-cliente-v41.ps1`: backup del jar anterior en
+`Instalacion-XMage\xmage\backup-jars-1.4.63-20261129-161618_v41\cliente\`,
+copia de `mage-client-1.4.63.jar` (commit `b44ad42320`) a
+`mage-client\lib\`, SHA256 `1CCDB3B44AF552E300AED02EA38F1B301A7BF3F636B3D0E497483D7513D395D1`
+idéntico al jar verificado en laboratorio. Cliente oficial arrancado y captura
+`capturas-v41-oficial-161649.png` (el diálogo "server offline" es esperado:
+17171 estaba parado y NO se tocó, ni su DB). Rollback: copiar de vuelta el jar
+del backup. El jar anterior del lab quedó en `LAB-UI-1.4.62-V2/backup-jars-v41a/`.
 
 ## Prompt listo para el siguiente worker
 
-> Continúa la UI v41 de XMage. Lee `CHECKPOINT-2026-11-29-ui-v41.md` y este
-> HANDOFF. Todo el código está verificado en laboratorio (17191) y pusheado en
-> `ui/v40-f0-f1` (hasta `b44ad42320`). Lo único pendiente es el despliegue
-> oficial: pide aprobación a Kabutosan, haz backup de jars, cierra solo el
-> cliente oficial, copia los jars nuevos y verifica en oficial sin tocar 17171.
-> Si algo falla, retroceso al jar respaldado. Al terminar un bloque de trabajo,
-> `matar-lab.ps1` para dejar el laboratorio apagado.
+> La UI v41 de XMage está completa, verificada en laboratorio (17191) y
+> desplegada en el cliente oficial (2026-11-29, SHA `1CCDB3B4…D395D1`, backup en
+> `backup-jars-1.4.63-20261129-161618_v41`). Lee `CHECKPOINT-2026-11-29-ui-v41.md`
+> y este HANDOFF para el detalle. Si aparece un regression, rollback copiando el
+> jar del backup y reproduce en lab antes de tocar oficial. Al terminar un bloque
+> de trabajo, `matar-lab.ps1` para dejar el laboratorio apagado.

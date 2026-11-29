@@ -5,7 +5,11 @@
 `b44ad42320` (fix X del mareo), pusheados al fork.
 **Estado:** implementado, compilado y verificado en laboratorio (puerto 17191),
 incluida evidencia visual del mareo con criaturas en mesa.
-**NO desplegado** en la instalación oficial (pendiente de aprobación de Kabutosan).
+**Desplegado** en el cliente oficial el 2026-11-29 con aprobación de Kabutosan:
+jar SHA256 `1CCDB3B44AF552E300AED02EA38F1B301A7BF3F636B3D0E497483D7513D395D1`
+(idéntico al verificado en lab), backup del jar anterior en
+`Instalacion-XMage\xmage\backup-jars-1.4.63-20261129-161618_v41\cliente\`.
+Servidor oficial 17171 y su DB intactos (estaba parado y no se tocó).
 
 ## Cambios
 
@@ -56,8 +60,9 @@ incluida evidencia visual del mareo con criaturas en mesa.
 
 ## Pendientes
 
-- Despliegue oficial pendiente de aprobación de Kabutosan (exige cerrar cliente
-  oficial + backup de jars; NUNCA tocar el servidor 17171).
+- Ninguno de código. Despliegue oficial realizado el 2026-11-29 (cliente solo;
+  arranque verificado con `capturas-v41-oficial-161649.png`; el mensaje de
+  servidor offline es esperado porque 17171 estaba parado y no se tocó).
 - Resueltos en esta sesión: elisión "..." de biblioteca (hotfix `6243b0aa89`),
   mulligan/starting-player/descartes automatizados en el smoke-agent, y forma de
   reloj de arena del mareo (fix `b44ad42320`). Detalle en

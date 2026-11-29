@@ -263,12 +263,30 @@ public class PlayerPanelExt extends javax.swing.JPanel {
 
     private void setCounterRowVisible(JComponent icon, JLabel label, int amount) {
         boolean visible = amount != 0;
+        boolean changed = false;
         if (icon != null && icon.isVisible() != visible) {
             icon.setVisible(visible);
+            changed = true;
         }
         if (label != null && label.isVisible() != visible) {
             label.setVisible(visible);
+            changed = true;
         }
+        if (changed) {
+            fitPanelHeight();
+        }
+    }
+
+    // v41: la altura del panel se adapta al contenido visible (sin hueco muerto abajo)
+    private void fitPanelHeight() {
+        if (panelBackground == null || !layoutReady) {
+            return;
+        }
+        panelBackground.setPreferredSize(null);
+        Dimension pref = panelBackground.getPreferredSize();
+        panelBackground.setPreferredSize(new Dimension(sizeMod(PANEL_WIDTH - 2), pref.height));
+        setPreferredSize(null);
+        revalidate();
     }
 
     private boolean isCardsPlayable(Collection<CardView> cards, GameView gameView, Set<UUID> possibleTargets) {
@@ -811,6 +829,8 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         r = new Rectangle(sizeMod(18), sizeMod(18));
         lifeLabel.setToolTipText("Life");
         lifeLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        // v41: vida protagonista en la fila de estadisticas
+        lifeLabel.setFont(this.getFont().deriveFont(Font.BOLD, sizeMod(16f)));
         Image imageLife = ImageHelper.getImageFromResources("/info/life.png");
         BufferedImage resizedLife = ImageHelper.getResizedImage(BufferedImageBuilder.bufferImage(imageLife, BufferedImage.TYPE_INT_ARGB), r);
         life = new ImagePanel(resizedLife, ImagePanelStyle.ACTUAL);
@@ -837,7 +857,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         poisonLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // library
-        r = new Rectangle(sizeMod(19), sizeMod(19));
+        r = new Rectangle(sizeMod(20), sizeMod(20));
         libraryLabel.setToolTipText("Library");
         libraryLabel.setHorizontalAlignment(SwingConstants.CENTER);
         Image imageLibrary = ImageHelper.getImageFromResources("/info/library.png");
@@ -894,7 +914,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         setCounterRowVisible(ticket, ticketLabel, 0);
 
         // graveyard
-        r = new Rectangle(sizeMod(21), sizeMod(21));
+        r = new Rectangle(sizeMod(20), sizeMod(20));
         graveLabel.setToolTipText("Card Types: 0");
         graveLabel.setHorizontalAlignment(SwingConstants.CENTER);
         Image imageGrave = ImageHelper.getImageFromResources("/info/grave.png");
@@ -909,7 +929,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         exileLabel.setToolTipText("Exile");
         exileLabel.setHorizontalAlignment(SwingConstants.CENTER);
         image = ImageHelper.getImageFromResources("/info/exile.png");
-        r = new Rectangle(sizeMod(21), sizeMod(21));
+        r = new Rectangle(sizeMod(20), sizeMod(20));
         resized = ImageHelper.getResizedImage(BufferedImageBuilder.bufferImage(image, BufferedImage.TYPE_INT_ARGB), r);
         exileZone = new HoverButton(null, resized, resized, resized, r, this.guiScaleMod);
         exileZone.setToolTipText("Exile");
@@ -945,7 +965,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         zonesPanel.add(toolHintsHelper);
 
         // command
-        r = new Rectangle(sizeMod(21), sizeMod(21));
+        r = new Rectangle(sizeMod(20), sizeMod(20));
         image = ImageHelper.getImageFromResources("/info/command_zone.png");
         resized = ImageHelper.getResizedImage(BufferedImageBuilder.bufferImage(image, BufferedImage.TYPE_INT_ARGB), r);
         commandZone = new HoverButton(null, resized, resized, resized, r, this.guiScaleMod);
@@ -955,7 +975,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         commandZone.setBounds(sizeMod(3), 0, sizeMod(21), sizeMod(21));
         zonesPanel.add(commandZone);
         commandLabel.setToolTipText("Command zone");
-        commandLabel.setBounds(sizeMod(25), 0, sizeMod(21), sizeMod(21));
+        commandLabel.setBounds(sizeMod(23), 0, sizeMod(22), sizeMod(21));
         zonesPanel.add(commandLabel);
 
         // cheat
@@ -1069,7 +1089,8 @@ public class PlayerPanelExt extends javax.swing.JPanel {
         }
 
         // STRUCTURE
-        // TODO: rework to readable/editable layout logic
+        // v41: columnas fijas (icono 20 + valor 22), filas reapareadas para que los
+        // contadores ocultos no dejen celdas sueltas, y vida protagonista centrada.
         GroupLayout gl_panelBackground = new GroupLayout(panelBackground);
         gl_panelBackground.setHorizontalGroup(
                 gl_panelBackground.createParallelGroup(Alignment.LEADING)
@@ -1080,45 +1101,23 @@ public class PlayerPanelExt extends javax.swing.JPanel {
                                         .addComponent(timerLabel, Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addComponent(avatar, Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, sizeMod(80), Short.MAX_VALUE))
                                 .addGap(sizeMod(6)))
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.CENTER)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addComponent(life, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lifeLabel, GroupLayout.PREFERRED_SIZE, sizeMod(30), GroupLayout.PREFERRED_SIZE)))
                         .addGroup(gl_panelBackground.createSequentialGroup()
                                 .addGap(sizeMod(9))
                                 // The left column of icon+label
                                 .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
                                         .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(life, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(lifeLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(poison, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(poisonLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(energy, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(energyLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(rad, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(radLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(2))
-                                                .addComponent(btnWhiteMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(manaCountLabelW, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(2))
-                                                .addComponent(btnBlueMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(manaCountLabelU, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(2))
-                                                .addComponent(btnBlackMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(manaCountLabelB, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(grave, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(graveLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)))
-                                // The right column of icon+label
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
                                                 .addComponent(hand, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
                                                 .addComponent(handLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
                                         .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(library, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(libraryLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(grave, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(graveLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(energy, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(energyLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
                                         .addGroup(gl_panelBackground.createSequentialGroup()
                                                 .addComponent(experience, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
                                                 .addComponent(experienceLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
@@ -1126,115 +1125,136 @@ public class PlayerPanelExt extends javax.swing.JPanel {
                                                 .addComponent(ticket, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
                                                 .addComponent(ticketLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
                                         .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(2))
-                                                .addComponent(btnRedMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(manaCountLabelR, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(btnWhiteMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(manaCountLabelW, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
                                         .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(2))
-                                                .addComponent(btnGreenMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(manaCountLabelG, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(btnBlueMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(manaCountLabelU, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
                                         .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(2))
-                                                .addComponent(btnColorlessMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(manaCountLabelX, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(btnBlackMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(manaCountLabelB, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)))
+                                // The right column of icon+label
+                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(library, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(libraryLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
                                         .addGroup(gl_panelBackground.createSequentialGroup()
                                                 .addComponent(exileZone, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(exileLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)))
+                                                .addComponent(exileLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(poison, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(poisonLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(rad, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(radLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(btnRedMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(manaCountLabelR, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(btnGreenMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(manaCountLabelG, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(gl_panelBackground.createSequentialGroup()
+                                                .addComponent(btnColorlessMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(manaCountLabelX, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)))
                                 .addGap(sizeMod(4)))
                         .addGroup(gl_panelBackground.createSequentialGroup()
                                 .addGap(sizeMod(6))
                                 .addComponent(zonesPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
                                 .addGap(sizeMod(6))));
         gl_panelBackground.setVerticalGroup(
-                gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                .addGap(sizeMod(6))
-                                .addComponent(avatar, GroupLayout.PREFERRED_SIZE, sizeMod(80), GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(ComponentPlacement.RELATED)
-                                .addComponent(btnPlayer, GroupLayout.PREFERRED_SIZE, sizeMod(30), GroupLayout.PREFERRED_SIZE)
-                                .addComponent(timerLabel)
-                                .addGap(sizeMod(2))
-                                // Life & Hand
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(life, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(lifeLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(hand, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(handLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                // Poison & Library
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(poison, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(poisonLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(library, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(libraryLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                // Energy & Experience
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(energy, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(energyLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(experience, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(experienceLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                // Rad & Ticket
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(rad, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(radLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(ticket, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(ticketLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                // W & R
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(btnWhiteMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(manaCountLabelW, GroupLayout.PREFERRED_SIZE, sizeMod(17), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(btnRedMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(manaCountLabelR, GroupLayout.PREFERRED_SIZE, sizeMod(17), GroupLayout.PREFERRED_SIZE))
-                                // U & G
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(btnBlueMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(manaCountLabelU, GroupLayout.PREFERRED_SIZE, sizeMod(17), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(btnGreenMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(manaCountLabelG, GroupLayout.PREFERRED_SIZE, sizeMod(17), GroupLayout.PREFERRED_SIZE))
-                                // B & X
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(btnBlackMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(manaCountLabelB, GroupLayout.PREFERRED_SIZE, sizeMod(17), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addGap(sizeMod(1))
-                                                .addComponent(btnColorlessMana, GroupLayout.PREFERRED_SIZE, sizeMod(15), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(manaCountLabelX, GroupLayout.PREFERRED_SIZE, sizeMod(17), GroupLayout.PREFERRED_SIZE))
-                                // grave & exile
-                                .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(grave, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(graveLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(gl_panelBackground.createSequentialGroup()
-                                                .addComponent(exileZone, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(exileLabel, GroupLayout.PREFERRED_SIZE, sizeMod(20), GroupLayout.PREFERRED_SIZE))
-                                .addGap(sizeMod(2))
-                                .addComponent(zonesPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)));
+                gl_panelBackground.createSequentialGroup()
+                        .addGap(sizeMod(6))
+                        .addComponent(avatar, GroupLayout.PREFERRED_SIZE, sizeMod(80), GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(ComponentPlacement.RELATED)
+                        .addComponent(btnPlayer, GroupLayout.PREFERRED_SIZE, sizeMod(30), GroupLayout.PREFERRED_SIZE)
+                        .addComponent(timerLabel)
+                        .addGap(sizeMod(2))
+                        // Life protagonist
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.CENTER)
+                                .addComponent(life, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lifeLabel, GroupLayout.PREFERRED_SIZE, sizeMod(24), GroupLayout.PREFERRED_SIZE))
+                        .addGap(sizeMod(2))
+                        // Hand & Library
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(hand, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(handLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(library, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(libraryLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // Grave & Exile
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(grave, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(graveLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(exileZone, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(exileLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // Energy & Poison
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(energy, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(energyLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(poison, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(poisonLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // Experience & Rad
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(experience, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(experienceLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(rad, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(radLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // Ticket
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(ticket, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(ticketLabel, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // W & R
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(btnWhiteMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(manaCountLabelW, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(btnRedMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(manaCountLabelR, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // U & G
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(btnBlueMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(manaCountLabelU, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(btnGreenMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(manaCountLabelG, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        // B & C
+                        .addGroup(gl_panelBackground.createParallelGroup(Alignment.LEADING)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(btnBlackMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(manaCountLabelB, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE)
+                                .addGroup(gl_panelBackground.createSequentialGroup()
+                                        .addGap(sizeMod(1))
+                                        .addComponent(btnColorlessMana, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                                .addComponent(manaCountLabelX, GroupLayout.PREFERRED_SIZE, sizeMod(18), GroupLayout.PREFERRED_SIZE))
+                        .addGap(sizeMod(2))
+                        .addComponent(zonesPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE));
         panelBackground.setLayout(gl_panelBackground);
+        layoutReady = true;
+        fitPanelHeight();
         GroupLayout groupLayout = new GroupLayout(this);
         groupLayout.setHorizontalGroup(
                 groupLayout.createParallelGroup(Alignment.LEADING)
@@ -1252,20 +1272,16 @@ public class PlayerPanelExt extends javax.swing.JPanel {
 
     public void sizePlayerPanel(boolean smallMode) {
         // TODO: after few releases - delete small mode code, no needs anymore with gui scale, 2024-08-12
-        int extraForMe = this.isMe ? PANEL_HEIGHT_EXTRA_FOR_ME : 0;
         if (smallMode) {
             avatar.setVisible(false);
             btnPlayer.setVisible(true);
             timerLabel.setVisible(true);
-            panelBackground.setPreferredSize(new Dimension(sizeMod(PANEL_WIDTH - 2), sizeMod(PANEL_HEIGHT_SMALL + extraForMe)));
-            panelBackground.setBounds(0, 0, sizeMod(PANEL_WIDTH - 2), sizeMod(PANEL_HEIGHT_SMALL + extraForMe));
         } else {
             avatar.setVisible(true);
             btnPlayer.setVisible(false);
             timerLabel.setVisible(false);
-            panelBackground.setPreferredSize(new Dimension(sizeMod(PANEL_WIDTH - 2), sizeMod(PANEL_HEIGHT + extraForMe)));
-            panelBackground.setBounds(0, 0, sizeMod(PANEL_WIDTH - 2), sizeMod(PANEL_HEIGHT + extraForMe));
         }
+        fitPanelHeight();
     }
 
     private void btnManaActionPerformed(ManaType manaType) {
@@ -1325,6 +1341,7 @@ public class PlayerPanelExt extends javax.swing.JPanel {
     private MageRoundPane panelBackground;
 
     private JLabel timerLabel;
+    private boolean layoutReady;
     private JLabel lifeLabel;
     private JLabel matchScoreLabel;
     private JLabel handLabel;

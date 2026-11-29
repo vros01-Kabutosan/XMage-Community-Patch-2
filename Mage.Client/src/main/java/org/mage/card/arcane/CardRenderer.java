@@ -141,23 +141,21 @@ public abstract class CardRenderer {
 
     protected void drawOverlays(Graphics2D g) {
         if (this.cardView.isCreature() && this.cardView instanceof PermanentView && ((PermanentView)this.cardView).hasSummoningSickness()) {
-            int x1 = (int)(0.2 * (double)this.cardWidth);
-            int x2 = (int)(0.8 * (double)this.cardWidth);
-            int y1 = (int)(0.2 * (double)this.cardHeight);
-            int y2 = (int)(0.8 * (double)this.cardHeight);
+            // v41: cruz centrada y compacta, translucida: no cubre toda la carta
+            // ni tapa ilustracion/texto (antes ocupaba del 20% al 80%).
+            int x1 = (int)(0.35 * (double)this.cardWidth);
+            int x2 = (int)(0.65 * (double)this.cardWidth);
+            int y1 = (int)(0.35 * (double)this.cardHeight);
+            int y2 = (int)(0.65 * (double)this.cardHeight);
             int[] xPoints = new int[]{x1, x2, x1, x2};
             int[] yPoints = new int[]{y1, y1, y2, y2};
-            g.setColor(new Color(255, 255, 255, 200));
-            g.setStroke(new BasicStroke(7.0f));
+            g.setColor(new Color(255, 255, 255, 140));
+            g.setStroke(new BasicStroke(Math.max(2.0f, this.cardWidth * 0.03f)));
             g.drawPolygon(xPoints, yPoints, 4);
-            g.setColor(new Color(0, 0, 0, 200));
-            g.setStroke(new BasicStroke(5.0f));
+            g.setColor(new Color(0, 0, 0, 110));
+            g.setStroke(new BasicStroke(Math.max(1.5f, this.cardWidth * 0.02f)));
             g.drawPolygon(xPoints, yPoints, 4);
             g.setStroke(new BasicStroke(1.0f));
-            int[] xPoints2 = new int[]{x1, x2, this.cardWidth / 2};
-            int[] yPoints2 = new int[]{y1, y1, this.cardHeight / 2};
-            g.setColor(new Color(0, 0, 0, 100));
-            g.fillPolygon(xPoints2, yPoints2, 3);
         }
     }
 

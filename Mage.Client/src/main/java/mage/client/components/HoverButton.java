@@ -112,7 +112,9 @@ public class HoverButton extends JPanel implements MouseListener {
 
         // late init due gui scale settings
         this.setFont(this.getFont().deriveFont(sizeMod(this.getFont().getSize2D())));
-        this.centerTextArea = new Rectangle(sizeMod(5), sizeMod(18), sizeMod(75), sizeMod(40));
+        // v41: la ventana del texto central (vida del avatar) pasa de cubrir la
+        // cara entera a un badge compacto en la esquina superior derecha.
+        this.centerTextArea = new Rectangle(sizeMod(44), sizeMod(3), sizeMod(34), sizeMod(22));
         textFont = new Font("Arial", Font.PLAIN, sizeMod(12));
         textFontMini = new Font("Arial", Font.PLAIN, sizeMod(11));
         textSetFontBoldMini = new Font("Arial", Font.BOLD, sizeMod(12));
@@ -202,16 +204,25 @@ public class HoverButton extends JPanel implements MouseListener {
 
         if (centerText != null) {
             g2d.setColor(centerTextColor);
-            int fontSize = 40;
+            int fontSize = 17;
             int val = Integer.parseInt(centerText);
             if (val > 9999) {
-                fontSize = 24;
+                fontSize = 11;
             } else if (val > 999) {
-                fontSize = 28;
+                fontSize = 13;
             } else if (val > 99) {
-                fontSize = 34;
+                fontSize = 15;
             }
+            Object oldAa = g2d.getRenderingHint(RenderingHints.KEY_ANTIALIASING);
+            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2d.setColor(new Color(15, 23, 42, 175));
+            g2d.fillRoundRect(centerTextArea.x, centerTextArea.y, centerTextArea.width, centerTextArea.height, sizeMod(9), sizeMod(9));
+            g2d.setColor(new Color(245, 158, 11, 160));
+            g2d.setStroke(new BasicStroke(1.2f));
+            g2d.drawRoundRect(centerTextArea.x, centerTextArea.y, centerTextArea.width, centerTextArea.height, sizeMod(9), sizeMod(9));
+            g2d.setColor(centerTextColor);
             drawCenteredStringWOutline(g2d, centerText, centerTextArea, new Font("Arial", Font.BOLD, sizeMod(fontSize)));
+            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, oldAa == null ? RenderingHints.VALUE_ANTIALIAS_DEFAULT : oldAa);
         }
         g2d.setColor(textColor);
         if (overlayImage != null) {

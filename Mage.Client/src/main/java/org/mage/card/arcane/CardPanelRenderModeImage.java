@@ -284,20 +284,22 @@ extends CardPanel {
                     g2.setPaint(mist);
                     g2.fillRect(0, h - mistHeight, w, mistHeight);
 
-                    int badgeSize = Math.max(18, Math.min(26, Math.round(w * 0.18f)));
-                    int badgeX = w - badgeSize - 4;
-                    int badgeY = 4;
-                    g2.setColor(new Color(15, 23, 42, 225));
+                    // v41: badge centrado y compacto; translucido para no tapar
+                    // ilustracion ni texto de la carta.
+                    int badgeSize = Math.max(24, Math.min(Math.round(Math.min(w, h) * 0.38f), 140));
+                    int badgeX = (w - badgeSize) / 2;
+                    int badgeY = (h - badgeSize) / 2;
+                    g2.setColor(new Color(15, 23, 42, 70));
                     g2.fillOval(badgeX, badgeY, badgeSize, badgeSize);
-                    g2.setColor(new Color(245, 158, 11, 230));
-                    g2.setStroke(new BasicStroke(1.2f));
+                    g2.setColor(new Color(245, 158, 11, 190));
+                    g2.setStroke(new BasicStroke(Math.max(1.4f, badgeSize * 0.05f)));
                     g2.drawOval(badgeX, badgeY, badgeSize, badgeSize);
 
                     int cx = badgeX + badgeSize / 2;
                     int cy = badgeY + badgeSize / 2;
                     int r = badgeSize / 3;
-                    g2.setColor(new Color(254, 243, 199, 240));
-                    g2.setStroke(new BasicStroke(1.3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                    g2.setColor(new Color(254, 243, 199, 235));
+                    g2.setStroke(new BasicStroke(Math.max(1.3f, badgeSize * 0.045f), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                     g2.drawArc(cx - r, cy - r, r * 2, r * 2, 45, 240);
                     g2.drawArc(cx - r / 2, cy - r / 2, r, r, 225, 240);
                 } finally {

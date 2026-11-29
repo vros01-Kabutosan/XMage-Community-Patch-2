@@ -275,3 +275,9 @@ en `CHECKPOINT-2026-11-09-fix-token-api.md`):
     - Panel de jugador: la energia ya se muestra siempre (antes se ocultaba al estar a 0).
     - Sideboard: cabecera `Mazo principal` / `Banquillo` en espanol, botones `Brillo`/`Mas antigua`, tabla con colores del tema y anchos legibles (`DragCardGrid`/`CardsList`).
     - Verificado en laboratorio con capturas `46` (log colapsado), `47` (sideboard), `48/49` (fases y log final). Desplegado en el cliente oficial con jar SHA256 `8240FD6F…C814229`; backup previo en `..._v40\cliente\mage-client-1.4.63.jar.v40-handfix`; servidor 17171 intacto.
+38. UI v41 (2026-11-29, **solo laboratorio**):
+    - Mareo de invocacion: badge centrado en la carta, compacto (38% del lado menor) y translucido; ya no cubre del 20% al 80% ni se sale por el borde (`CardRenderer.drawOverlays` y `CardPanelRenderModeImage.overlayPanel`).
+    - Ventana del avatar: el numero de vida pasa de tapar la cara (rect 5,18,75,40) a un badge compacto con pill translucida en la esquina superior derecha (`HoverButton.centerTextArea`); la preferencia de mostrar vida se respeta.
+    - Paneles de jugador: vida protagonista centrada en negrita, columnas fijas icono+valor, filas reapareadas (mano|biblioteca, cementerio|exilio, energia|veneno, experiencia|rad, ticket, manas) y altura dinamica sin hueco muerto (`PlayerPanelExt.fitPanelHeight`).
+    - Verificado en laboratorio (17191) con capturas `v41-lab-020802/020822/021212/021257.png`. Codigo en rama `ui/v40-f0-f1` (commit `dad4583043`, pusheado).
+    - Pendientes documentados en `HANDOFF-2026-11-29-ui-v41-pendientes.md`: valor de biblioteca muestra "..." y el smoke-agent se queda en el mulligan (falta captura del badge con criatura en mesa). Oficial sin desplegar, pendiente de aprobacion de Kabutosan.

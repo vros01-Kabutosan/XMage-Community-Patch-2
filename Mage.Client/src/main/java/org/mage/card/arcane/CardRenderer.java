@@ -10,6 +10,7 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Paint;
 import java.awt.Polygon;
+import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.RasterFormatException;
@@ -147,14 +148,16 @@ public abstract class CardRenderer {
             int x2 = (int)(0.65 * (double)this.cardWidth);
             int y1 = (int)(0.35 * (double)this.cardHeight);
             int y2 = (int)(0.65 * (double)this.cardHeight);
-            int[] xPoints = new int[]{x1, x2, x1, x2};
-            int[] yPoints = new int[]{y1, y1, y2, y2};
+            // dos diagonales sueltas: un polígono cerrado con este orden de
+            // puntos dibuja un reloj de arena (barras horizontales), no una X
             g.setColor(new Color(255, 255, 255, 140));
             g.setStroke(new BasicStroke(Math.max(2.0f, this.cardWidth * 0.03f)));
-            g.drawPolygon(xPoints, yPoints, 4);
+            g.draw(new Line2D.Double(x1, y1, x2, y2));
+            g.draw(new Line2D.Double(x2, y1, x1, y2));
             g.setColor(new Color(0, 0, 0, 110));
             g.setStroke(new BasicStroke(Math.max(1.5f, this.cardWidth * 0.02f)));
-            g.drawPolygon(xPoints, yPoints, 4);
+            g.draw(new Line2D.Double(x1, y1, x2, y2));
+            g.draw(new Line2D.Double(x2, y1, x1, y2));
             g.setStroke(new BasicStroke(1.0f));
         }
     }
